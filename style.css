@@ -1224,10 +1224,21 @@ button {
 
 .edu-cell h3 {
   font-family: var(--font-serif);
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 500;
   color: var(--ink);
-  margin-bottom: 5px;
+  margin-bottom: 3px;
+}
+
+.edu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.edu-entry + .edu-entry {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
 }
 
 .edu-meta {
