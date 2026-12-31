@@ -3,18 +3,61 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Devry Rizkie H — Data Analyst &amp; Operational Systems Builder</title>
-  <meta name="description" content="Portofolio &amp; CV Devry Rizkie Handayani — 10+ tahun pengalaman analisis data skala nasional, SAP SD, otomasi ERP iDempiere, RPA, dan pengembangan aplikasi web operasional.">
+  <title>Devry Rizkie Handayani — Data Analyst, ERP &amp; Operational Systems Builder</title>
+  <meta name="description" content="Portofolio &amp; CV Devry Rizkie Handayani — 10+ tahun pengalaman analisis data skala nasional, SAP SD, otomasi ERP iDempiere, RPA, dan pengembangan 20+ sistem web &amp; mobile operasional.">
   <meta name="author" content="Devry Rizkie Handayani">
   <meta name="theme-color" content="#121212">
+  <link rel="canonical" href="https://drizkieh.github.io/mycvdrh/">
 
-  <!-- Open Graph / Social Preview -->
+  <!-- Open Graph / Social Preview (Bespoke 1200x630 Banner) -->
   <meta property="og:type" content="profile">
-  <meta property="og:title" content="Devry Rizkie H — Data Analyst &amp; Operational Systems Builder">
-  <meta property="og:description" content="10+ tahun di data operasional, SAP SD, otomasi ERP &amp; RPA, serta membangun 15+ sistem web produksi (Next.js, FastAPI, Supabase, Linux VPS).">
+  <meta property="og:title" content="Devry Rizkie Handayani — Data Analyst, ERP &amp; Operational Systems Builder">
+  <meta property="og:description" content="10+ tahun di data operasional &amp; SAP SD, serta membangun 20+ sistem produksi (Next.js, FastAPI, Supabase, Flutter APK, RPA iDempiere, Linux VPS).">
   <meta property="og:url" content="https://drizkieh.github.io/mycvdrh/">
-  <meta property="og:image" content="https://drizkieh.github.io/mycvdrh/assets/portrait.jpg">
+  <meta property="og:image" content="https://drizkieh.github.io/mycvdrh/assets/og-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Devry Rizkie Handayani — Data Analyst &amp; Operational Systems Builder">
+  <meta name="twitter:description" content="10+ tahun data operasional, SAP SD, otomasi ERP &amp; RPA, serta 20+ sistem web &amp; mobile di produksi.">
+  <meta name="twitter:image" content="https://drizkieh.github.io/mycvdrh/assets/og-banner.jpg">
+
+  <!-- Structured Data (Schema.org JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": "https://drizkieh.github.io/mycvdrh/",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Devry Rizkie Handayani",
+      "alternateName": "Devry Rizkie H",
+      "jobTitle": "Data Analyst, ERP & Operational Systems Builder",
+      "url": "https://drizkieh.github.io/mycvdrh/",
+      "image": "https://drizkieh.github.io/mycvdrh/assets/portrait.jpg",
+      "email": "mailto:devryrizkie.real@gmail.com",
+      "telephone": "+62-821-1929-0176",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bogor",
+        "addressCountry": "ID"
+      },
+      "worksFor": {
+        "@type": "Organization",
+        "name": "PT Integra Solusi Mandiri"
+      },
+      "sameAs": [
+        "https://linkedin.com/in/devryrizkieh",
+        "https://github.com/drizkieh"
+      ],
+      "knowsAbout": [
+        "Data Analysis", "SAP Sales and Distribution", "Looker Studio", "Tableau",
+        "iDempiere ERP Automation", "Python FastAPI", "Next.js", "Supabase PostgreSQL",
+        "Linux VPS Administration", "Robotic Process Automation", "Flutter"
+      ]
+    }
+  }
+  </script>
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,7 +66,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Langsung ke konten</a>
+  <a class="skip-link" href="#main" data-i18n="skip">Langsung ke konten</a>
 
   <!-- Minimalist Full-Width Top Masthead Navigation -->
   <header class="site-nav" id="siteNav">
@@ -35,15 +78,29 @@
       </a>
 
       <nav class="nav-menu" aria-label="Navigasi utama">
-        <a href="#pengalaman">Pengalaman</a>
-        <a href="#karya">Karya &amp; Sistem</a>
-        <a href="#kapabilitas">Teknologi</a>
-        <a href="#pendekatan">Cara Kerja</a>
-        <a href="#kontak">Kontak</a>
+        <a href="#pengalaman" data-i18n="nav.exp">Pengalaman</a>
+        <a href="#karya" data-i18n="nav.works">Karya &amp; Sistem</a>
+        <a href="#kapabilitas" data-i18n="nav.tech">Teknologi</a>
+        <a href="#pendekatan" data-i18n="nav.approach">Cara Kerja</a>
+        <a href="#kontak" data-i18n="nav.contact">Kontak</a>
       </nav>
 
       <div class="nav-right">
-        <button type="button" class="nav-action" id="printBtn">Cetak / PDF</button>
+        <button type="button" class="nav-cmd-btn" id="cmdOpenBtn" title="Cari cepat (Ctrl+K)" aria-label="Cari proyek, keahlian, atau aksi">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <span class="cmd-hint">Ctrl K</span>
+        </button>
+
+        <button type="button" class="nav-lang-btn" id="langToggle" aria-label="Switch language ID / EN" title="Ubah bahasa Indonesia / English">
+          <span class="lang-opt is-active" data-lang-opt="id">ID</span>
+          <span class="lang-sep">/</span>
+          <span class="lang-opt" data-lang-opt="en">EN</span>
+        </button>
+
+        <a class="nav-action" id="atsPdfLink" href="assets/CV_Devry_Rizkie_Handayani_ID.pdf" download data-i18n="nav.pdf">CV PDF (ATS)</a>
+
         <button type="button" class="nav-icon-btn" id="themeToggle" aria-label="Ubah tema terang atau gelap" title="Ubah tema">
           <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
@@ -56,6 +113,7 @@
             <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
           </svg>
         </button>
+
         <button type="button" class="nav-icon-btn nav-burger" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileNav" aria-label="Buka menu">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
             <line x1="3" y1="7" x2="21" y2="7"/>
@@ -68,21 +126,21 @@
 
     <nav class="mobile-menu" id="mobileNav" hidden aria-label="Navigasi mobile">
       <div class="shell mobile-menu-list">
-        <a href="#pengalaman">Pengalaman Kerja</a>
-        <a href="#karya">Karya &amp; Sistem (16)</a>
-        <a href="#kapabilitas">Teknologi &amp; Domain</a>
-        <a href="#pendekatan">Cara Kerja</a>
-        <a href="#pendidikan">Pendidikan &amp; Bahasa</a>
-        <a href="#kontak">Hubungi Saya</a>
+        <a href="#pengalaman" data-i18n="nav.exp">Pengalaman</a>
+        <a href="#karya" data-i18n="nav.works">Karya &amp; Sistem</a>
+        <a href="#kapabilitas" data-i18n="nav.tech">Teknologi</a>
+        <a href="#pendekatan" data-i18n="nav.approach">Cara Kerja</a>
+        <a href="#pendidikan" data-i18n="nav.edu">Pendidikan &amp; Bahasa</a>
+        <a href="#kontak" data-i18n="nav.contact">Kontak</a>
       </div>
     </nav>
   </header>
 
   <main id="main">
-    <!-- FULL-BLEED EDGE-TO-EDGE SPLIT HERO (Matte Charcoal matching Studio Portrait) -->
+    <!-- FULL-BLEED EDGE-TO-EDGE SPLIT HERO -->
     <section class="hero-split" id="top">
       <div class="hero-left">
-        <!-- Mobile compact header: Portrait visible immediately on first phone screen -->
+        <!-- Mobile compact header: Portrait visible immediately above the fold -->
         <div class="mobile-top-id">
           <div class="mobile-portrait-box">
             <picture>
@@ -93,14 +151,14 @@
           <div class="mobile-id-meta">
             <span class="mono-label">Data Analyst · Operational Systems</span>
             <div class="mobile-name">Devry Rizkie H.</div>
-            <div class="mobile-sub">10+ Tahun Pengalaman · Bogor, ID</div>
+            <div class="mobile-sub" data-i18n="hero.mobileSub">10+ Tahun Pengalaman · Bogor, ID</div>
           </div>
         </div>
 
         <div class="hero-kicker">
           <span>CURRICULUM VITAE &amp; PORTFOLIO</span>
           <span class="kicker-rule" aria-hidden="true"></span>
-          <span>EDISI 2026</span>
+          <span data-i18n="hero.edition">EDISI 2026</span>
         </div>
 
         <h1 class="hero-headline">
@@ -111,7 +169,7 @@
           Data Analyst, ERP &amp; Operational Systems Builder
         </p>
 
-        <p class="hero-bio">
+        <p class="hero-bio" data-i18n-html="hero.bio">
           Lebih dari sepuluh tahun bekerja di inti data operasional — mulai dari mengelola jutaan baris data
           penjualan nasional dan <strong>SAP Sales &amp; Distribution</strong> di PT Dos Ni Roha, hingga merancang
           dan mengoperasikan <strong>20+ aplikasi web produksi, aplikasi Android (Flutter), database relasional 40.900+ BOQ,
@@ -119,8 +177,9 @@
         </p>
 
         <div class="hero-actions">
-          <a class="cta-primary" href="mailto:devryrizkie.real@gmail.com">Hubungi via Email</a>
+          <a class="cta-primary" href="mailto:devryrizkie.real@gmail.com" data-i18n="hero.ctaEmail">Hubungi via Email</a>
           <a class="cta-secondary" href="https://wa.me/6282119290176" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a class="cta-link" id="heroPdfLink" href="assets/CV_Devry_Rizkie_Handayani_ID.pdf" download data-i18n="hero.ctaPdf">Unduh CV ATS ↓</a>
           <a class="cta-link" href="https://linkedin.com/in/devryrizkieh" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
           <a class="cta-link" href="https://github.com/drizkieh" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </div>
@@ -130,21 +189,21 @@
             <span class="hm-k">Email</span>
             <div class="hm-v">
               <a href="mailto:devryrizkie.real@gmail.com">devryrizkie.real@gmail.com</a>
-              <button type="button" class="copy-inline" data-copy="devryrizkie.real@gmail.com">Salin</button>
+              <button type="button" class="copy-inline" data-copy="devryrizkie.real@gmail.com" data-i18n="hero.copy">Salin</button>
             </div>
           </div>
           <div class="hm-cell">
-            <span class="hm-k">Telepon / WA</span>
+            <span class="hm-k" data-i18n="hero.phoneLabel">Telepon / WA</span>
             <div class="hm-v"><a href="tel:+6282119290176">+62 821-1929-0176</a></div>
           </div>
           <div class="hm-cell">
-            <span class="hm-k">Posisi Saat Ini</span>
+            <span class="hm-k" data-i18n="hero.currentLabel">Posisi Saat Ini</span>
             <div class="hm-v">PT Integra Solusi Mandiri (CBS &amp; TIS)</div>
           </div>
         </div>
       </div>
 
-      <!-- Full-bleed Studio Portrait Panel (Zero box borders, blends invisibly into #121212) -->
+      <!-- Full-bleed Studio Portrait Panel -->
       <div class="hero-right" aria-label="Foto studio Devry Rizkie Handayani">
         <picture>
           <source srcset="assets/portrait.webp" type="image/webp">
@@ -153,75 +212,75 @@
         <div class="hero-portrait-fade" aria-hidden="true"></div>
         <div class="hero-portrait-caption">
           <span class="hpc-role">CBS &amp; TIS Operational Support · Data Analyst</span>
-          <span class="hpc-loc">Bogor, Indonesia — Terbuka untuk peluang baru</span>
+          <span class="hpc-loc" data-i18n="hero.captionLoc">Bogor, Indonesia — Terbuka untuk peluang baru</span>
         </div>
       </div>
     </section>
 
-    <!-- EDGE-TO-EDGE METRICS RULER (Spans 100% full width) -->
+    <!-- EDGE-TO-EDGE METRICS RULER -->
     <section class="ruler-strip" aria-label="Ringkasan rekam jejak terukur">
       <div class="shell ruler-grid">
         <div class="ruler-cell">
-          <div class="ruler-num">10+ Tahun</div>
-          <div class="ruler-text">Pengalaman analisis data korporat, pelaporan manajemen &amp; kontrol operasional</div>
+          <div class="ruler-num" data-i18n="m1.num">10+ Tahun</div>
+          <div class="ruler-text" data-i18n="m1.txt">Pengalaman analisis data korporat, pelaporan manajemen &amp; kontrol operasional</div>
         </div>
         <div class="ruler-cell">
-          <div class="ruler-num">20+ Sistem</div>
-          <div class="ruler-text">Web full-stack, Android APK, hub SQLite 40.900+ baris, bot RPA &amp; otomasi ERP</div>
+          <div class="ruler-num" data-i18n="m2.num">20+ Sistem</div>
+          <div class="ruler-text" data-i18n="m2.txt">Web full-stack, Android APK, hub SQLite 40.900+ baris, bot RPA &amp; otomasi ERP</div>
         </div>
         <div class="ruler-cell">
           <div class="ruler-num">98%</div>
-          <div class="ruler-text">Akurasi data Master Call Plan (MCP) pasca penataan alur validasi cabang</div>
+          <div class="ruler-text" data-i18n="m3.txt">Akurasi data Master Call Plan (MCP) pasca penataan alur validasi cabang</div>
         </div>
         <div class="ruler-cell">
-          <div class="ruler-num">−30% Waktu</div>
-          <div class="ruler-text">Pemangkasan waktu olah laporan penjualan nasional lewat otomasi dashboard</div>
+          <div class="ruler-num" data-i18n="m4.num">−30% Waktu</div>
+          <div class="ruler-text" data-i18n="m4.txt">Pemangkasan waktu olah laporan penjualan nasional lewat otomasi dashboard</div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 1: PENGALAMAN KERJA (Full-Width Architectural Ledger) -->
+    <!-- SECTION 01: PENGALAMAN KERJA -->
     <section class="section section-paper" id="pengalaman">
       <div class="shell">
         <div class="sec-header">
           <div class="sec-title-group">
             <span class="sec-num">01</span>
-            <h2>Pengalaman Kerja</h2>
+            <h2 data-i18n="sec1.title">Pengalaman Kerja</h2>
           </div>
-          <p class="sec-summary">Rekam jejak 2015 — Sekarang di infrastruktur telekomunikasi, distribusi nasional, dan consumer electronics.</p>
+          <p class="sec-summary" data-i18n="sec1.summary">Rekam jejak 2015 — Sekarang di infrastruktur telekomunikasi, distribusi nasional, dan consumer electronics.</p>
         </div>
 
         <div class="ledger-list">
           <!-- PT Integra Solusi Mandiri -->
           <article class="exp-entry">
             <div class="exp-col-meta">
-              <div class="exp-date">Mei 2025 — Sekarang</div>
+              <div class="exp-date" data-i18n="exp1.date">Mei 2025 — Sekarang</div>
               <h3 class="exp-org">PT Integra Solusi Mandiri</h3>
-              <div class="exp-sector">Telekomunikasi · Divisi CBS &amp; TIS</div>
+              <div class="exp-sector" data-i18n="exp1.sector">Telekomunikasi · Divisi CBS &amp; TIS</div>
               <div class="exp-proof">
-                <span class="proof-k">Skala Sistem</span>
-                <span class="proof-v">VPS Linux 24/7 (Nginx + Systemd), Next.js/Vercel, Supabase &amp; RPA Suite</span>
+                <span class="proof-k" data-i18n="exp1.proofK">Skala Sistem</span>
+                <span class="proof-v" data-i18n="exp1.proofV">VPS Linux 24/7 (Nginx + Systemd), Next.js/Vercel, Supabase &amp; RPA Suite</span>
               </div>
             </div>
 
             <div class="exp-col-body">
               <h4 class="exp-position">CBS &amp; TIS Operational Support / Data Analyst</h4>
-              <p class="exp-intro">
+              <p class="exp-intro" data-i18n="exp1.intro">
                 Bertanggung jawab atas akurasi data operasional proyek infrastruktur telekomunikasi sekaligus merancang
                 dan memelihara ekosistem perangkat lunak internal untuk menghilangkan pekerjaan administratif manual lintas divisi dan mitra.
               </p>
               <div class="exp-columns">
                 <div>
-                  <div class="sub-col-head">Tata Kelola Data &amp; Penagihan</div>
-                  <ul class="clean-list">
+                  <div class="sub-col-head" data-i18n="exp1.col1">Tata Kelola Data &amp; Penagihan</div>
+                  <ul class="clean-list" data-i18n-html="exp1.list1">
                     <li>Mengawal siklus dokumen proyek dari <strong>BAUT, BAST, BAPP, GR Posting, Surety Bond</strong> hingga kesiapan berkas <strong>Request Invoice &amp; Faktur Pajak</strong>.</li>
                     <li>Melakukan rekonsiliasi silang ribuan site lintas mitra antara <strong>ACT ID, Purchase Request, PO, Project ID</strong>, dan nilai tagihan bulanan.</li>
                     <li>Menyusun SOP metodologi analisa tagihan bulanan dan mengelola basis pengetahuan terstruktur di Obsidian (390+ indeks PO, ACT, Surety, dan Invoice).</li>
                   </ul>
                 </div>
                 <div>
-                  <div class="sub-col-head">Sistem Web, RPA &amp; Otomasi ERP</div>
-                  <ul class="clean-list">
+                  <div class="sub-col-head" data-i18n="exp1.col2">Sistem Web, RPA &amp; Otomasi ERP</div>
+                  <ul class="clean-list" data-i18n-html="exp1.list2">
                     <li>Mengoperasikan server produksi <strong>VPS Linux (Nginx Reverse Proxy, Systemd, Cron Job)</strong> untuk <strong>PR–PO Tracker Web</strong>, <strong>Auto-PR Headless Bot</strong>, <strong>Monitoring Assignment Mitra</strong>, <strong>Request Material Approval</strong>, dan <strong>Telecom Rollout Dashboard</strong> dengan notifikasi WA.</li>
                     <li>Membangun <strong>ISM Central Knowledge &amp; Relational Hub</strong> (FastAPI + SQLite 40.900+ BOQ) yang menyinkronkan Excel ke database relasional, Obsidian Markdown vault, dan AI Search Index JSON.</li>
                     <li>Membangun aplikasi operasional full-stack: <strong>RMH Facility Hub</strong> (Next.js 16 + Prisma + Supabase), <strong>STMS Smart Timesheet</strong> (Vercel + Supabase), <strong>CASYS Cash Advance</strong>, <strong>Form Pemakaian Mobil</strong>, dan <strong>Portal Approval BAST Mitra</strong>.</li>
@@ -243,33 +302,33 @@
           <!-- PT Dos Ni Roha -->
           <article class="exp-entry">
             <div class="exp-col-meta">
-              <div class="exp-date">Juni 2015 — Mei 2025 · 10 Thn</div>
+              <div class="exp-date" data-i18n="exp2.date">Juni 2015 — Mei 2025 · 10 Thn</div>
               <h3 class="exp-org">PT Dos Ni Roha</h3>
-              <div class="exp-sector">Distribusi Nasional · Multi-Cabang</div>
+              <div class="exp-sector" data-i18n="exp2.sector">Distribusi Nasional · Multi-Cabang</div>
               <div class="exp-proof">
-                <span class="proof-k">Capaian Utama</span>
-                <span class="proof-v">98% Akurasi Data MCP · 30% Lebih Cepat pada Pelaporan Nasional</span>
+                <span class="proof-k" data-i18n="exp2.proofK">Capaian Utama</span>
+                <span class="proof-v" data-i18n="exp2.proofV">98% Akurasi Data MCP · 30% Lebih Cepat pada Pelaporan Nasional</span>
               </div>
             </div>
 
             <div class="exp-col-body">
               <h4 class="exp-position">Data Analyst</h4>
-              <p class="exp-intro">
+              <p class="exp-intro" data-i18n="exp2.intro">
                 Sepuluh tahun menangani pengolahan data penjualan nasional berskala jutaan baris, menjaga keandalan
                 master data SAP, dan menstandarisasi sistem pelaporan cabang di seluruh Indonesia.
               </p>
               <div class="exp-columns">
                 <div>
-                  <div class="sub-col-head">Analitik &amp; Otomasi Pelaporan</div>
-                  <ul class="clean-list">
+                  <div class="sub-col-head" data-i18n="exp2.col1">Analitik &amp; Otomasi Pelaporan</div>
+                  <ul class="clean-list" data-i18n-html="exp2.list1">
                     <li>Mengelola dan menganalisis jutaan baris data penjualan nasional untuk laporan performa harian, mingguan, dan bulanan manajemen.</li>
                     <li>Merancang dashboard pelaporan otomatis terintegrasi berbasis <strong>Looker Studio (Google Data Studio)</strong> yang memangkas waktu olah laporan manual hingga <strong>30%</strong>.</li>
                     <li>Mengotomasi konsolidasi laporan lintas cabang menggunakan Excel Advanced, Power Query, Tableau, dan Microsoft Access.</li>
                   </ul>
                 </div>
                 <div>
-                  <div class="sub-col-head">SAP SD &amp; Integritas Master Data</div>
-                  <ul class="clean-list">
+                  <div class="sub-col-head" data-i18n="exp2.col2">SAP SD &amp; Integritas Master Data</div>
+                  <ul class="clean-list" data-i18n-html="exp2.list2">
                     <li>Mengendalikan data <strong>Master Call Plan (MCP)</strong>, perangkat <strong>PDA</strong>, serta pembaruan aplikasi <strong>BCP</strong> kunjungan cabang hingga mencapai tingkat akurasi data <strong>98%</strong>.</li>
                     <li>Membuat, memelihara, dan memvalidasi master data pada <strong>SAP Sales &amp; Distribution (SD)</strong> serta mendukung proyek migrasi data lintas fungsi.</li>
                     <li>Menjadi penghubung data antara tim cabang dan kantor pusat untuk evaluasi target dan pencapaian outlet nasional.</li>
@@ -289,18 +348,18 @@
           <!-- Blaupunkt -->
           <article class="exp-entry">
             <div class="exp-col-meta">
-              <div class="exp-date">Januari 2015 — Juni 2015</div>
+              <div class="exp-date" data-i18n="exp3.date">Januari 2015 — Juni 2015</div>
               <h3 class="exp-org">Blaupunkt</h3>
               <div class="exp-sector">Consumer Electronics · Bogor–Depok</div>
               <div class="exp-proof">
-                <span class="proof-k">Fokus Area</span>
-                <span class="proof-v">Pemetaan Pelanggan Baru &amp; Pelacakan CRM Outlet</span>
+                <span class="proof-k" data-i18n="exp3.proofK">Fokus Area</span>
+                <span class="proof-v" data-i18n="exp3.proofV">Pemetaan Pelanggan Baru &amp; Pelacakan CRM Outlet</span>
               </div>
             </div>
 
             <div class="exp-col-body">
               <h4 class="exp-position">Sales Merchandise Supervisor</h4>
-              <ul class="clean-list single-col-list">
+              <ul class="clean-list single-col-list" data-i18n-html="exp3.list">
                 <li>Memetakan pelanggan baru wilayah Bogor–Depok dan membangun pelacakan CRM terstruktur untuk meningkatkan kualitas follow-up dan retensi pelanggan.</li>
                 <li>Memantau performa outlet, pencapaian target penjualan, serta melaksanakan kunjungan rutin pelanggan.</li>
                 <li>Menyusun dan menyampaikan laporan penjualan berkala untuk evaluasi manajemen.</li>
@@ -316,118 +375,118 @@
       </div>
     </section>
 
-    <!-- SECTION 2: KARYA & EKOSISTEM SISTEM (4 Flagship Grid + 8-Row Full-Width Systems Index) -->
+    <!-- SECTION 02: KARYA & EKOSISTEM SISTEM -->
     <section class="section section-stone" id="karya">
       <div class="shell">
         <div class="sec-header sec-header-controls">
           <div class="sec-title-group">
             <span class="sec-num">02</span>
-            <h2>Karya &amp; Sistem yang Dibangun</h2>
+            <h2 data-i18n="sec2.title">Karya &amp; Sistem yang Dibangun</h2>
           </div>
 
           <div class="filter-strip" role="tablist" aria-label="Filter kategori karya">
-            <button type="button" class="fbtn is-active" data-filter="all" role="tab" aria-selected="true">Semua <span>16</span></button>
-            <button type="button" class="fbtn" data-filter="fullstack" role="tab" aria-selected="false">Full-Stack &amp; Mobile <span>6</span></button>
-            <button type="button" class="fbtn" data-filter="ops" role="tab" aria-selected="false">Data, VPS &amp; Hub <span>5</span></button>
-            <button type="button" class="fbtn" data-filter="rpa" role="tab" aria-selected="false">RPA, ERP &amp; Tools <span>5</span></button>
+            <button type="button" class="fbtn is-active" data-filter="all" role="tab" aria-selected="true"><em data-i18n="f.all">Semua</em> <span>16</span></button>
+            <button type="button" class="fbtn" data-filter="fullstack" role="tab" aria-selected="false"><em data-i18n="f.fs">Full-Stack &amp; Mobile</em> <span>6</span></button>
+            <button type="button" class="fbtn" data-filter="ops" role="tab" aria-selected="false"><em data-i18n="f.ops">Data, VPS &amp; Hub</em> <span>5</span></button>
+            <button type="button" class="fbtn" data-filter="rpa" role="tab" aria-selected="false"><em data-i18n="f.rpa">RPA, ERP &amp; Tools</em> <span>5</span></button>
           </div>
         </div>
 
         <!-- 6 FLAGSHIP CASE STUDIES (2x3 Wide Editorial Grid) -->
         <div class="flagship-grid" id="flagshipGrid">
-          <!-- Flagship 1: PR-PO Tracker & Auto-PR VPS -->
-          <article class="flagship-item" data-category="ops" data-project="pr-tracker" tabindex="0" role="button" aria-label="Baca detail PR-PO Tracker Web dan Auto-PR VPS">
+          <!-- 1. PR-PO Tracker -->
+          <article class="flagship-item" data-category="ops" data-project="pr-tracker" tabindex="0" role="button">
             <div class="fi-top">
               <span class="fi-cat">OPERASIONAL · VPS PRODUCTION</span>
               <span class="fi-year">2026</span>
             </div>
             <h3 class="fi-title">PR–PO Tracker Web &amp; Auto-PR Pipeline</h3>
-            <p class="fi-desc">
+            <p class="fi-desc" data-i18n-html="p.pr.desc">
               Pusat kendali PR–PO proyek infrastruktur Telco yang berjalan 24/7 di Ubuntu VPS (Nginx + Systemd).
               Memiliki modul <strong>Project Hub</strong>, <strong>Executive Summary</strong>, <strong>Hybrid Scraping</strong>
               (API + Session Cache + fallback Selenium), <strong>Auto-PR Runner V2</strong> headless, penjadwalan Cron
               jam 06:00 &amp; 18:00, notifikasi WhatsApp, serta ekspor laporan presisi per Site ID.
             </p>
-            <div class="fi-outcome">
+            <div class="fi-outcome" data-i18n-html="p.pr.out">
               <span>Dampak</span>
               Memusatkan pemantauan ratusan–ribuan item PR/PO dan pending approval tanpa cek manual berulang di portal eksternal.
             </div>
             <div class="fi-foot">
               <span class="fi-stack">FastAPI · SQLite · Pandas · Nginx · Systemd · Selenium</span>
-              <span class="fi-more">Buka rincian →</span>
+              <span class="fi-more" data-i18n="p.more">Buka rincian →</span>
             </div>
           </article>
 
-          <!-- Flagship 2: RMH Facility Hub -->
-          <article class="flagship-item" data-category="fullstack" data-project="rmh-facility" tabindex="0" role="button" aria-label="Baca detail RMH Facility Hub">
+          <!-- 2. RMH Facility Hub -->
+          <article class="flagship-item" data-category="fullstack" data-project="rmh-facility" tabindex="0" role="button">
             <div class="fi-top">
               <span class="fi-cat">FULL-STACK · NEXT.JS &amp; PRISMA</span>
               <span class="fi-year">2026</span>
             </div>
             <h3 class="fi-title">RMH Facility Hub</h3>
-            <p class="fi-desc">
+            <p class="fi-desc" data-i18n-html="p.rmh.desc">
               Aplikasi manajemen operasional dan checklist kebersihan gedung bertingkat dengan 3 peran (Admin, Supervisor, OB).
               Menggantikan checklist kertas dengan penugasan harian otomatis, kamera langsung <em>Before &amp; After</em>
               ke Supabase Storage, pelaporan temuan kerusakan berlevel urgensi, dan rekap PDF supervisor.
             </p>
-            <div class="fi-outcome">
+            <div class="fi-outcome" data-i18n-html="p.rmh.out">
               <span>Dampak</span>
               Mengelola 10 area gedung dan 30+ jadwal tugas rutin secara real-time dengan bukti foto terverifikasi dan autentikasi JWT.
             </div>
             <div class="fi-foot">
               <span class="fi-stack">Next.js 16 · React 19 · TypeScript · Prisma · Supabase · Vercel</span>
-              <span class="fi-more">Buka rincian →</span>
+              <span class="fi-more" data-i18n="p.more">Buka rincian →</span>
             </div>
           </article>
 
-          <!-- Flagship 3: STMS Smart Timesheet -->
-          <article class="flagship-item" data-category="fullstack" data-project="stms" tabindex="0" role="button" aria-label="Baca detail Smart Timesheet Management System">
+          <!-- 3. STMS Smart Timesheet -->
+          <article class="flagship-item" data-category="fullstack" data-project="stms" tabindex="0" role="button">
             <div class="fi-top">
               <span class="fi-cat">LIVE PRODUCTION · VERCEL &amp; SUPABASE</span>
               <a class="fi-live-link" href="https://timesheet-flax-nu.vercel.app/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">timesheet-flax-nu.vercel.app ↗</a>
             </div>
             <h3 class="fi-title">STMS — Smart Timesheet Management System</h3>
-            <p class="fi-desc">
+            <p class="fi-desc" data-i18n-html="p.stms.desc">
               Sistem manajemen jam kerja bulanan konsultan proyek telekomunikasi (v2.2.0) dengan periode cut-off
               fleksibel (16–15), kalkulasi jam kerja otomatis, alur persetujuan 3 tingkat (<em>PM → Dept Head → Div Head</em>),
               ekspor resmi <code>ExcelJS</code>, serta dual engine PDF (stempel digital vs cetak bersih).
             </p>
-            <div class="fi-outcome">
+            <div class="fi-outcome" data-i18n-html="p.stms.out">
               <span>Dampak</span>
               Migrasi dari Google Sheets ke Supabase PostgreSQL menurunkan waktu muat di bawah 0,5 detik dan menertibkan rekap bulanan.
             </div>
             <div class="fi-foot">
               <span class="fi-stack">SPA JS ES6+ · Supabase PostgreSQL · ExcelJS · jsPDF · Vercel</span>
-              <span class="fi-more">Buka rincian →</span>
+              <span class="fi-more" data-i18n="p.moreShot">Lihat screenshot &amp; detail →</span>
             </div>
           </article>
 
-          <!-- Flagship 4: ERP iDempiere, PRISCA & Outlook RPA Suite -->
-          <article class="flagship-item" data-category="rpa" data-project="erp-rpa" tabindex="0" role="button" aria-label="Baca detail ERP iDempiere, PRISCA dan Outlook RPA Suite">
+          <!-- 4. ERP iDempiere, PRISCA & Outlook RPA Suite -->
+          <article class="flagship-item" data-category="rpa" data-project="erp-rpa" tabindex="0" role="button">
             <div class="fi-top">
               <span class="fi-cat">ENTERPRISE RPA · ERP &amp; OUTLOOK</span>
               <span class="fi-year">2026</span>
             </div>
             <h3 class="fi-title">ERP iDempiere, PRISCA &amp; Outlook RPA Suite</h3>
-            <p class="fi-desc">
+            <p class="fi-desc" data-i18n-html="p.rpa.desc">
               Rangkaian otomasi kerja harian bervolume tinggi: <strong>Auto-Input Sales Order iDempiere</strong>
               (Header &amp; Line dari Excel via Chrome persisten), <strong>AR Invoice Harvester</strong>,
               <strong>eBAST PRIMA Full Scraper</strong> (Chrome Remote Debugging + Checkpoint Recovery),
               <strong>Outlook Win32COM Batch Invoice Drafter</strong> (tabel HTML + link SharePoint + 16 CC),
               serta <strong>Outlook Classic MCP Server</strong> lokal.
             </p>
-            <div class="fi-outcome">
+            <div class="fi-outcome" data-i18n-html="p.rpa.out">
               <span>Dampak</span>
               Mengubah rutinitas input ERP, penarikan dokumen, dan pengiriman puluhan email invoice dari hitungan jam menjadi proses otomatis anti-duplikasi.
             </div>
             <div class="fi-foot">
               <span class="fi-stack">Python · Selenium · Chrome CDP 9222 · Win32COM · MCP Server</span>
-              <span class="fi-more">Buka rincian →</span>
+              <span class="fi-more" data-i18n="p.more">Buka rincian →</span>
             </div>
           </article>
 
-          <!-- Flagship 5: PharmaFlow Pharmacy ERP & Smart POS (Live + Screenshots) -->
-          <article class="flagship-item" data-category="fullstack" data-project="pharmaflow" tabindex="0" role="button" aria-label="Baca detail PharmaFlow Pharmacy ERP dan Smart POS">
+          <!-- 5. PharmaFlow Pharmacy ERP & Smart POS -->
+          <article class="flagship-item" data-category="fullstack" data-project="pharmaflow" tabindex="0" role="button">
             <div class="fi-top">
               <span class="fi-cat">LIVE DEMO · LOCAL-FIRST MULTI-TENANT ERP</span>
               <a class="fi-live-link" href="https://drizkieh.github.io/pharmaflow/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">drizkieh.github.io/pharmaflow ↗</a>
@@ -438,190 +497,180 @@
               <img src="assets/pharmaflow-pos.webp" alt="Kasir Penjualan Pasien POS PharmaFlow" loading="lazy" width="1120" height="688">
               <img src="assets/pharmaflow-procurement.webp" alt="Manajemen Purchase Order PharmaFlow" loading="lazy" width="1120" height="688">
             </div>
-            <p class="fi-desc">
+            <p class="fi-desc" data-i18n-html="p.pharma.desc">
               Platform manajemen apotek terpadu (POS Kasir + Rantai Pasok <em>PR → PO → GR</em>) berarsitektur
               <strong>Local-First Multi-Tenant</strong>. Memisahkan stok Gudang Utama vs Etalase POS, dilengkapi
               <strong>Hard-Stop Expired Guard</strong>, racikan resep (tuslah/embalase), peringatan FEFO/ED, dan pelacakan hutang PBF.
             </p>
-            <div class="fi-outcome">
+            <div class="fi-outcome" data-i18n-html="p.pharma.out">
               <span>Dampak</span>
               Menyatukan transaksi kasir cepat (Tunai/QRIS/Debit) dengan kontrol stok apotek &amp; faktur PBF dalam aplikasi statis siap pakai via akun demo.
             </div>
             <div class="fi-foot">
               <span class="fi-stack">HTML5 · Tailwind · Modular JS ES6+ · Multi-Tenant LocalStorage · SheetJS</span>
-              <span class="fi-more">Lihat 3 screenshot &amp; detail →</span>
+              <span class="fi-more" data-i18n="p.more3">Lihat 3 screenshot &amp; detail →</span>
             </div>
           </article>
 
-          <!-- Flagship 6: ISM Central Knowledge Hub (40.900+ BOQ) -->
-          <article class="flagship-item" data-category="ops" data-project="central-hub" tabindex="0" role="button" aria-label="Baca detail ISM Central Knowledge dan Relational Hub">
+          <!-- 6. ISM Central Knowledge Hub -->
+          <article class="flagship-item" data-category="ops" data-project="central-hub" tabindex="0" role="button">
             <div class="fi-top">
               <span class="fi-cat">DATA HUB · FASTAPI &amp; SQLITE</span>
               <span class="fi-year">2026</span>
             </div>
             <h3 class="fi-title">ISM Central Knowledge &amp; Relational Hub</h3>
-            <p class="fi-desc">
+            <p class="fi-desc" data-i18n-html="p.hub.desc">
               Pipeline <code>sync.py</code> dan <code>build_central_db.py</code> yang mengonversi sumber Excel terpisah
               (PO List, <strong>40.900+ baris BOQ</strong>, eBAST Out Going, No BAST) menjadi database SQLite relasional
               (<code>central_ism.db</code>), REST API <strong>FastAPI</strong>, 390+ catatan Obsidian Markdown vault, dan AI Search Index JSON.
             </p>
-            <div class="fi-outcome">
+            <div class="fi-outcome" data-i18n-html="p.hub.out">
               <span>Dampak</span>
               Mengubah puluhan spreadsheet proyek menjadi satu knowledge graph terindeks yang dapat ditelusuri silang (PO ↔ ACT ↔ BOQ ↔ Invoice) dalam milidetik.
             </div>
             <div class="fi-foot">
               <span class="fi-stack">Python · FastAPI · SQLite · Pandas · AI Search Index · Obsidian</span>
-              <span class="fi-more">Buka rincian →</span>
+              <span class="fi-more" data-i18n="p.more">Buka rincian →</span>
             </div>
           </article>
         </div>
 
-        <!-- COMPLETE SYSTEMS INDEX TABLE (10 Additional Verified Systems — Full Width, Scannable) -->
+        <!-- COMPLETE SYSTEMS INDEX TABLE (10 Additional Verified Systems) -->
         <div class="index-wrapper">
           <div class="index-header-bar">
-            <span>Indeks Lengkap Sistem &amp; Utilitas Lainnya</span>
-            <span class="index-hint">Klik baris mana saja untuk membaca rincian arsitektur</span>
+            <span data-i18n="idx.title">Indeks Lengkap Sistem &amp; Utilitas Lainnya</span>
+            <span class="index-hint" data-i18n="idx.hint">Klik baris mana saja untuk membaca rincian arsitektur &amp; pratinjau</span>
           </div>
 
           <div class="systems-index" id="systemsIndex">
-            <!-- 5. Portal Approval BAST Mitra -->
             <div class="sys-row" data-category="ops" data-project="bast-approval" tabindex="0" role="button">
               <div class="sys-col-name">
                 <span class="sys-badge">Internal · VPS</span>
                 <strong>Portal Approval BAST &amp; Invoice Mitra</strong>
               </div>
-              <div class="sys-col-desc">Digitalisasi alur verifikasi PR/PO selesai → Site RFS → Submit BAST → QR Approval → Siap Invoice dengan rekap Excel dan automated test.</div>
+              <div class="sys-col-desc" data-i18n="row.bast">Digitalisasi alur verifikasi PR/PO selesai → Site RFS → Submit BAST → QR Approval → Siap Invoice dengan rekap Excel dan automated test.</div>
               <div class="sys-col-tech">FastAPI · Jinja2 · SQLite · QRCode · Pytest</div>
-              <div class="sys-col-act">Detail →</div>
+              <div class="sys-col-act" data-i18n="row.detail">Detail →</div>
             </div>
 
-            <!-- 6. eBAST Approval Rerouting v4.0 -->
             <div class="sys-row" data-category="rpa" data-project="ebast-rerouting" tabindex="0" role="button">
               <div class="sys-col-name">
                 <span class="sys-badge">Rule Engine</span>
                 <strong>eBAST Approval Rerouting Engine v4.0</strong>
               </div>
-              <div class="sys-col-desc">Audit ribuan dokumen eBAST untuk mendeteksi kekeliruan rute reviewer (<em>Salah Rute</em> vs <em>Sesuai Rute</em>) dan membuat draf follow-up WA per PIC.</div>
+              <div class="sys-col-desc" data-i18n-html="row.reroute">Audit ribuan dokumen eBAST untuk mendeteksi kekeliruan rute reviewer (<em>Salah Rute</em> vs <em>Sesuai Rute</em>) dan membuat draf follow-up WA per PIC.</div>
               <div class="sys-col-tech">Flask · Pandas · GSheet API · Rules Engine</div>
-              <div class="sys-col-act">Detail →</div>
+              <div class="sys-col-act" data-i18n="row.detail">Detail →</div>
             </div>
 
-            <!-- 7. Form Pemakaian Mobil Lapangan -->
             <div class="sys-row" data-category="fullstack" data-project="form-mobil" tabindex="0" role="button">
               <div class="sys-col-name">
-                <span class="sys-badge is-live">Live Web</span>
+                <span class="sys-badge is-live">Live Web · Preview</span>
                 <strong>Form Pemakaian &amp; Inspeksi Mobil Lapangan</strong>
               </div>
-              <div class="sys-col-desc">Inspeksi bodi mobil 4 sisi interaktif via HTML5 Canvas, Fuel Gauge, tanda tangan digital, upload SIM ke Supabase Storage, dan approval 2 tingkat.</div>
+              <div class="sys-col-desc" data-i18n="row.mobil">Inspeksi bodi mobil 4 sisi interaktif via HTML5 Canvas, Fuel Gauge, tanda tangan digital, upload SIM ke Supabase Storage, dan approval 2 tingkat.</div>
               <div class="sys-col-tech">HTML5 Canvas · Supabase · jsPDF · Mailer</div>
               <div class="sys-col-act">
-                <a class="row-ext" href="https://tisdelivery.github.io/Form_Pemakaian_Mobil/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Buka ↗</a>
+                <a class="row-ext" href="https://tisdelivery.github.io/Form_Pemakaian_Mobil/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" data-i18n="row.open">Buka ↗</a>
               </div>
             </div>
 
-            <!-- 8. CASYS Cash Advance & Settlement -->
             <div class="sys-row" data-category="fullstack" data-project="casys" tabindex="0" role="button">
               <div class="sys-col-name">
-                <span class="sys-badge is-live">Live Web</span>
+                <span class="sys-badge is-live">Live Web · Preview</span>
                 <strong>CASYS — Cash Advance &amp; Settlement System</strong>
               </div>
-              <div class="sys-col-desc">Aplikasi SPA pengelolaan dana talangan proyek lapangan: RBAC Admin/PM, validasi plafon budget otomatis, grafik realisasi, dan arsip struk ke Google Drive.</div>
+              <div class="sys-col-desc" data-i18n="row.casys">Aplikasi SPA pengelolaan dana talangan proyek lapangan: RBAC Admin/PM, validasi plafon budget otomatis, grafik realisasi, dan arsip struk ke Google Drive.</div>
               <div class="sys-col-tech">Vanilla JS · Apps Script API · GSheets · Drive</div>
               <div class="sys-col-act">
-                <a class="row-ext" href="https://drizkieh.github.io/settlement/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Buka ↗</a>
+                <a class="row-ext" href="https://drizkieh.github.io/settlement/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" data-i18n="row.open">Buka ↗</a>
               </div>
             </div>
 
-            <!-- 9. Monitoring Assignment Mitra & Telecom Auto-PPTX -->
             <div class="sys-row" data-category="ops" data-project="assignment-telecom" tabindex="0" role="button">
               <div class="sys-col-name">
                 <span class="sys-badge">Internal · VPS</span>
                 <strong>Monitoring Assignment Mitra &amp; Auto-PPTX Dashboard</strong>
               </div>
-              <div class="sys-col-desc">Rekonsiliasi ribuan site assignment terhadap PR/PO dan Project ID, serta Telecom Rollout Dashboard (Flask) yang men-generate deck presentasi <code>.pptx</code> otomatis.</div>
+              <div class="sys-col-desc" data-i18n-html="row.assign">Rekonsiliasi ribuan site assignment terhadap PR/PO dan Project ID, serta Telecom Rollout Dashboard (Flask) yang men-generate deck presentasi <code>.pptx</code> otomatis.</div>
               <div class="sys-col-tech">Python · Flask · Pandas · python-pptx · VPS</div>
-              <div class="sys-col-act">Detail →</div>
+              <div class="sys-col-act" data-i18n="row.detail">Detail →</div>
             </div>
 
-            <!-- 11. Site Mapping, Generator Nomor Bulk & PO Item Splitter -->
             <div class="sys-row" data-category="rpa" data-project="ops-utilities" tabindex="0" role="button">
               <div class="sys-col-name">
-                <span class="sys-badge is-live">Live Tools</span>
+                <span class="sys-badge is-live">Live Tools · Preview</span>
                 <strong>Site Mapping, Generator Nomor Bulk &amp; Draft PR Tools</strong>
               </div>
-              <div class="sys-col-desc">Distribusi site Round Robin per regional, generator 50 nomor resmi (<code>LockService</code>), PO Item Splitter v4, Generator Draft PR v4, serta Dashboard Invoice TIS (v1–v9).</div>
+              <div class="sys-col-desc" data-i18n-html="row.util">Distribusi site Round Robin per regional, generator 50 nomor resmi (<code>LockService</code>), PO Item Splitter v4, Generator Draft PR v4, serta Dashboard Invoice TIS (v1–v9).</div>
               <div class="sys-col-tech">JavaScript · SheetJS · LockService · Regex</div>
               <div class="sys-col-act">
-                <a class="row-ext" href="https://drizkieh.github.io/sitemaping/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Buka ↗</a>
+                <a class="row-ext" href="https://drizkieh.github.io/sitemaping/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" data-i18n="row.open">Buka ↗</a>
               </div>
             </div>
 
-            <!-- 12. OpenWA Bot, ZKTeco Fingerprint & Kage 3D WebGL -->
             <div class="sys-row" data-category="rpa" data-project="bots-hardware-3d" tabindex="0" role="button">
               <div class="sys-col-name">
-                <span class="sys-badge is-live">Bot &amp; 3D</span>
+                <span class="sys-badge is-live">Bot &amp; 3D · Preview</span>
                 <strong>OpenWA Bot, ZKTeco Biometric &amp; Kage 3D / Remotion</strong>
               </div>
-              <div class="sys-col-desc">Bot WhatsApp Node.js (<code>wa-automate</code>), skrip <code>pyzk</code> penarik 23.000+ log mesin absensi ZKTeco, video 3D Remotion + R3F, serta pengalaman 3D Three.js WebGL + RSVP.</div>
+              <div class="sys-col-desc" data-i18n-html="row.bot3d">Bot WhatsApp Node.js (<code>wa-automate</code>), skrip <code>pyzk</code> penarik 23.000+ log mesin absensi ZKTeco, video 3D Remotion + R3F, serta pengalaman 3D Three.js WebGL + RSVP.</div>
               <div class="sys-col-tech">Node.js OpenWA · pyzk · Three.js · Remotion</div>
               <div class="sys-col-act">
                 <a class="row-ext" href="https://devrytitin-story.github.io/wedding/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">3D ↗</a>
               </div>
             </div>
 
-            <!-- 14. Request Material & Dashboard Barang Masuk -->
             <div class="sys-row" data-category="ops" data-project="material-supplier" tabindex="0" role="button">
               <div class="sys-col-name">
                 <span class="sys-badge">Ops &amp; VPS</span>
                 <strong>Request Material Approval &amp; Dashboard Barang Masuk</strong>
               </div>
-              <div class="sys-col-desc">Web approval material zero-dependency (Node.js 22 + SQLite + QR Code + ExcelJS) di VPS, serta Dashboard Barang Masuk Supplier (Apps Script) yang meratakan tabel merged-cells otomatis.</div>
+              <div class="sys-col-desc" data-i18n="row.mat">Web approval material zero-dependency (Node.js 22 + SQLite + QR Code + ExcelJS) di VPS, serta Dashboard Barang Masuk Supplier (Apps Script) yang meratakan tabel merged-cells otomatis.</div>
               <div class="sys-col-tech">Node.js 22 · SQLite · QRCode · Apps Script</div>
-              <div class="sys-col-act">Detail →</div>
+              <div class="sys-col-act" data-i18n="row.detail">Detail →</div>
             </div>
 
-            <!-- 15. OCR Notes Android APK & Digital Creator Store -->
             <div class="sys-row" data-category="fullstack" data-project="mobile-digital-store" tabindex="0" role="button">
               <div class="sys-col-name">
                 <span class="sys-badge">Mobile &amp; SaaS</span>
                 <strong>OCR Notes Android APK (Flutter) &amp; Digital Creator Store</strong>
               </div>
-              <div class="sys-col-desc">Aplikasi Android APK v1.2.0 (Flutter + Google ML Kit OCR + Hive + Gemini API) untuk pindai teks ke catatan, serta prototipe platform bio-link &amp; toko produk digital (Next.js 16 + Supabase).</div>
+              <div class="sys-col-desc" data-i18n="row.mob">Aplikasi Android APK v1.2.0 (Flutter + Google ML Kit OCR + Hive + Gemini API) untuk pindai teks ke catatan, serta prototipe platform bio-link &amp; toko produk digital (Next.js 16 + Supabase).</div>
               <div class="sys-col-tech">Flutter · Dart · ML Kit · Next.js 16 · Supabase</div>
-              <div class="sys-col-act">Detail →</div>
+              <div class="sys-col-act" data-i18n="row.detail">Detail →</div>
             </div>
 
-            <!-- 16. PyLauncher, Fast File Server & BTC Quant Backtester -->
             <div class="sys-row" data-category="rpa" data-project="dev-quant-tools" tabindex="0" role="button">
               <div class="sys-col-name">
                 <span class="sys-badge">Internal Tools</span>
                 <strong>PyLauncher Web GUI, Fast File Server &amp; BTC Quant Backtester</strong>
               </div>
-              <div class="sys-col-desc">Web runner Flask dengan live log untuk skrip Python, server transfer file LAN berkecepatan tinggi (Node.js stream), Tracking Serah Terima Kamera, serta backtester strategi BTC/USDT (<code>ccxt</code> + <code>matplotlib</code>).</div>
+              <div class="sys-col-desc" data-i18n-html="row.devq">Web runner Flask dengan live log untuk skrip Python, server transfer file LAN berkecepatan tinggi (Node.js stream), Tracking Serah Terima Kamera, serta backtester strategi BTC/USDT (<code>ccxt</code> + <code>matplotlib</code>).</div>
               <div class="sys-col-tech">Flask · Node.js Stream · ccxt · Pandas</div>
-              <div class="sys-col-act">Detail →</div>
+              <div class="sys-col-act" data-i18n="row.detail">Detail →</div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 3: PETA TEKNOLOGI & DOMAIN (Full-Width 4-Column Hairline Grid) -->
+    <!-- SECTION 03: PETA TEKNOLOGI & DOMAIN -->
     <section class="section section-paper" id="kapabilitas">
       <div class="shell">
         <div class="sec-header">
           <div class="sec-title-group">
             <span class="sec-num">03</span>
-            <h2>Peta Teknologi &amp; Domain Kerja</h2>
+            <h2 data-i18n="sec3.title">Peta Teknologi &amp; Domain Kerja</h2>
           </div>
-          <p class="sec-summary">Perangkat, bahasa, dan sistem yang benar-benar dipakai dalam pekerjaan harian maupun sistem produksi.</p>
+          <p class="sec-summary" data-i18n="sec3.summary">Perangkat, bahasa, dan sistem yang benar-benar dipakai dalam pekerjaan harian maupun sistem produksi.</p>
         </div>
 
         <div class="cap-grid">
           <div class="cap-col">
             <div class="cap-index">A · DATA &amp; BI</div>
-            <h3>Analitik Data &amp; Pelaporan</h3>
-            <p>Pengolahan jutaan baris data, konsolidasi multi-cabang, dan audit konsistensi tagihan.</p>
+            <h3 data-i18n="cap1.title">Analitik Data &amp; Pelaporan</h3>
+            <p data-i18n="cap1.desc">Pengolahan jutaan baris data, konsolidasi multi-cabang, dan audit konsistensi tagihan.</p>
             <ul>
               <li>Microsoft Excel Advanced (Power Query, Pivot, XLOOKUP, Unpivot)</li>
               <li>Looker Studio (Google Data Studio) &amp; Tableau</li>
@@ -632,22 +681,22 @@
           </div>
 
           <div class="cap-col">
-            <div class="cap-index">B · ERP &amp; OPERASIONAL</div>
-            <h3>ERP &amp; Kontrol Proyek</h3>
-            <p>Penguasaan siklus distribusi nasional dan administrasi proyek infrastruktur Telco.</p>
+            <div class="cap-index">B · ERP &amp; OPERATIONS</div>
+            <h3 data-i18n="cap2.title">ERP &amp; Kontrol Proyek</h3>
+            <p data-i18n="cap2.desc">Penguasaan siklus distribusi nasional dan administrasi proyek infrastruktur Telco.</p>
             <ul>
               <li>SAP Sales &amp; Distribution (SD) &amp; Master Data</li>
               <li>iDempiere ERP (Sales Order &amp; AR Invoice Flow)</li>
-              <li>Kontrol BAUT, BAST, BAPP, GR Posting &amp; Surety Bond</li>
-              <li>Rekonsiliasi ACT, PR/PO, Project ID &amp; Faktur Pajak</li>
-              <li>Master Call Plan (MCP), PDA, BCP &amp; SOP Analisa Tagihan</li>
+              <li>BAUT, BAST, BAPP, GR Posting &amp; Surety Bond Control</li>
+              <li>ACT, PR/PO, Project ID &amp; Tax Invoice Reconciliation</li>
+              <li>Master Call Plan (MCP), PDA, BCP &amp; Billing Audit SOP</li>
             </ul>
           </div>
 
           <div class="cap-col">
             <div class="cap-index">C · FULL-STACK &amp; MOBILE</div>
-            <h3>Aplikasi Web, Mobile &amp; DB</h3>
-            <p>Merancang antarmuka responsif, aplikasi Android, hingga database relasional.</p>
+            <h3 data-i18n="cap3.title">Aplikasi Web, Mobile &amp; DB</h3>
+            <p data-i18n="cap3.desc">Merancang antarmuka responsif, aplikasi Android, hingga database relasional.</p>
             <ul>
               <li>Next.js 16 (App Router), React 19, TypeScript 5 &amp; Tailwind v4</li>
               <li>Python Backend (FastAPI, Flask, Jinja2) &amp; Node.js HTTP Stream</li>
@@ -658,9 +707,9 @@
           </div>
 
           <div class="cap-col">
-            <div class="cap-index">D · RPA &amp; INFRASTRUKTUR</div>
-            <h3>Otomasi, Bot &amp; Deployment</h3>
-            <p>Mengoperasikan layanan produksi stabil dan mengintegrasikan sistem lintas platform.</p>
+            <div class="cap-index">D · RPA &amp; INFRASTRUCTURE</div>
+            <h3 data-i18n="cap4.title">Otomasi, Bot &amp; Deployment</h3>
+            <p data-i18n="cap4.desc">Mengoperasikan layanan produksi stabil dan mengintegrasikan sistem lintas platform.</p>
             <ul>
               <li>Selenium, Chrome CDP (Port 9222) &amp; Hybrid API Scraping</li>
               <li>Outlook Win32COM Automation &amp; Local MCP Server</li>
@@ -673,86 +722,113 @@
       </div>
     </section>
 
-    <!-- SECTION 4: CARA KERJA (Full-Bleed Dark Charcoal Editorial Split) -->
+    <!-- SECTION 04: CARA KERJA & DAMPAK 30-60-90 HARI -->
     <section class="section section-charcoal" id="pendekatan">
-      <div class="shell approach-layout">
-        <div class="approach-quote-col">
-          <div class="mono-kicker">04 · CARA KERJA</div>
-          <blockquote class="editorial-quote">
-            "Dengan <em>10+ tahun intuisi data operasional</em> serta dukungan CLI dan AI, saya menerjemahkan
-            aturan bisnis yang rumit menjadi sistem otomatis yang bersih, akurat, dan siap diaudit."
-          </blockquote>
-          <p class="approach-copy">
-            Layaknya seorang analis yang memakai Excel dan Power Query alih-alih menghitung manual, saya memanfaatkan
-            workflow CLI dan AI sebagai akselerator eksekusi. Setiap sistem di halaman ini tetap saya rancang sendiri
-            skema datanya, saya uji langsung terhadap kasus operasional nyata, dan saya kawal iterasinya hingga stabil
-            dipakai tim di server produksi.
-          </p>
+      <div class="shell">
+        <div class="approach-layout">
+          <div class="approach-quote-col">
+            <div class="mono-kicker" data-i18n="sec4.kicker">04 · CARA KERJA</div>
+            <blockquote class="editorial-quote" data-i18n-html="sec4.quote">
+              "Dengan <em>10+ tahun intuisi data operasional</em> serta dukungan CLI dan AI, saya menerjemahkan
+              aturan bisnis yang rumit menjadi sistem otomatis yang bersih, akurat, dan siap diaudit."
+            </blockquote>
+            <p class="approach-copy" data-i18n="sec4.copy">
+              Layaknya seorang analis yang memakai Excel dan Power Query alih-alih menghitung manual, saya memanfaatkan
+              workflow CLI dan AI sebagai akselerator eksekusi. Setiap sistem di halaman ini tetap saya rancang sendiri
+              skema datanya, saya uji langsung terhadap kasus operasional nyata, dan saya kawal iterasinya hingga stabil
+              dipakai tim di server produksi.
+            </p>
+          </div>
+
+          <div class="approach-pillars">
+            <div class="ap-item">
+              <span class="ap-num">01</span>
+              <h3 data-i18n="ap1.t">Mulai dari Bottleneck Lapangan</h3>
+              <p data-i18n="ap1.d">Memetakan siapa yang memakai, sumber datanya dari mana, dan titik rawan kesalahan sebelum memilih framework atau tools.</p>
+            </div>
+            <div class="ap-item">
+              <span class="ap-num">02</span>
+              <h3 data-i18n="ap2.t">Arsitektur Data Terukur</h3>
+              <p data-i18n="ap2.d">Skema input, aturan validasi, relasi Project ID/PO/ACT, dan format ekspor ditetapkan di awal agar output bisa diaudit.</p>
+            </div>
+            <div class="ap-item">
+              <span class="ap-num">03</span>
+              <h3 data-i18n="ap3.t">Tahan Kondisi Nyata</h3>
+              <p data-i18n="ap3.d">Selalu menyiapkan mekanisme fallback — mulai dari checkpoint recovery pada scraper, sesi persisten, hingga backup database VPS.</p>
+            </div>
+            <div class="ap-item">
+              <span class="ap-num">04</span>
+              <h3 data-i18n="ap4.t">Terdokumentasi Rapi</h3>
+              <p data-i18n="ap4.d">Setiap proyek dan SOP didokumentasikan sistematis (arsitektur, skema DB, panduan deploy) sehingga mudah dipelihara jangka panjang.</p>
+            </div>
+          </div>
         </div>
 
-        <div class="approach-pillars">
-          <div class="ap-item">
-            <span class="ap-num">01</span>
-            <h3>Mulai dari Bottleneck Lapangan</h3>
-            <p>Memetakan siapa yang memakai, sumber datanya dari mana, dan titik rawan kesalahan sebelum memilih framework atau tools.</p>
+        <!-- Concise 30-60-90 Day Operational Value Strip -->
+        <div class="roadmap-band">
+          <div class="roadmap-head">
+            <span class="mono-kicker" style="margin-bottom:0" data-i18n="r90.kicker">KONTRIBUSI 30 — 90 HARI PERTAMA</span>
+            <span class="roadmap-sub" data-i18n="r90.sub">Gambaran konkret bagaimana saya langsung memberi nilai saat bergabung di tim Anda</span>
           </div>
-          <div class="ap-item">
-            <span class="ap-num">02</span>
-            <h3>Arsitektur Data Terukur</h3>
-            <p>Skema input, aturan validasi, relasi Project ID/PO/ACT, dan format ekspor ditetapkan di awal agar output bisa diaudit.</p>
-          </div>
-          <div class="ap-item">
-            <span class="ap-num">03</span>
-            <h3>Tahan Kondisi Nyata</h3>
-            <p>Selalu menyiapkan mekanisme fallback — mulai dari checkpoint recovery pada scraper, sesi persisten, hingga backup database VPS.</p>
-          </div>
-          <div class="ap-item">
-            <span class="ap-num">04</span>
-            <h3>Terdokumentasi Rapi</h3>
-            <p>Setiap proyek dan SOP didokumentasikan sistematis (arsitektur, skema DB, panduan deploy) sehingga mudah dipelihara jangka panjang.</p>
+          <div class="roadmap-grid">
+            <div class="roadmap-cell">
+              <span class="rm-phase" data-i18n="r90.p1">HARI 01 — 30</span>
+              <h3 data-i18n="r90.t1">Audit Alur Data &amp; Validasi</h3>
+              <p data-i18n="r90.d1">Memetakan sumber laporan Excel/ERP yang memakan waktu, membersihkan inkonsistensi master data, dan menetapkan aturan rekonsiliasi yang jelas.</p>
+            </div>
+            <div class="roadmap-cell">
+              <span class="rm-phase" data-i18n="r90.p2">HARI 31 — 60</span>
+              <h3 data-i18n="r90.t2">Dashboard &amp; Otomasi Repetitif</h3>
+              <p data-i18n="r90.d2">Membangun dashboard manajemen terpusat (Looker/Tableau/Web) serta skrip otomasi untuk memotong pekerjaan input ERP, email, dan rekap rutin.</p>
+            </div>
+            <div class="roadmap-cell">
+              <span class="rm-phase" data-i18n="r90.p3">HARI 61 — 90</span>
+              <h3 data-i18n="r90.t3">Sistem Operasional Mandiri</h3>
+              <p data-i18n="r90.d3">Merilis portal internal siap pakai (tracking, approval, penomoran, timesheet) lengkap dengan dokumentasi SOP agar tim bekerja lebih cepat dan rapi.</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 5: PENDIDIKAN, SERTIFIKASI & BAHASA -->
+    <!-- SECTION 05: PENDIDIKAN, SERTIFIKASI & BAHASA -->
     <section class="section section-paper" id="pendidikan">
       <div class="shell">
         <div class="sec-header">
           <div class="sec-title-group">
             <span class="sec-num">05</span>
-            <h2>Pendidikan, Sertifikasi &amp; Bahasa</h2>
+            <h2 data-i18n="sec5.title">Pendidikan, Sertifikasi &amp; Bahasa</h2>
           </div>
         </div>
 
         <div class="edu-strip">
           <div class="edu-cell">
-            <div class="edu-k">Pendidikan Formal</div>
+            <div class="edu-k" data-i18n="edu.formal">Pendidikan Formal</div>
             <div class="edu-list">
               <div class="edu-entry">
                 <h3>Universitas Terbuka</h3>
-                <div class="edu-meta">Studi Lanjutan (Melanjutkan dari Universitas Pamulang)</div>
+                <div class="edu-meta" data-i18n="edu.ut">Studi Lanjutan (Melanjutkan dari Universitas Pamulang)</div>
               </div>
               <div class="edu-entry">
                 <h3>Universitas Pamulang</h3>
-                <div class="edu-meta">Pendidikan Tinggi</div>
+                <div class="edu-meta" data-i18n="edu.unpam">Pendidikan Tinggi</div>
               </div>
               <div class="edu-entry">
                 <h3>SMK TI Dadaha Informatika 1</h3>
-                <div class="edu-meta">Jurusan Teknologi Informasi · Tasikmalaya · Lulus 2014</div>
+                <div class="edu-meta" data-i18n="edu.smk">Jurusan Teknologi Informasi · Tasikmalaya · Lulus 2014</div>
               </div>
             </div>
           </div>
           <div class="edu-cell">
-            <div class="edu-k">Sertifikasi &amp; Kompetensi</div>
-            <h3>Sertifikat Kompetensi TI &amp; CLCP</h3>
-            <div class="edu-meta">Diperkuat 10+ tahun praktik langsung di ERP, BI &amp; rekayasa otomasi</div>
+            <div class="edu-k" data-i18n="edu.certK">Sertifikasi &amp; Kompetensi</div>
+            <h3 data-i18n="edu.certT">Sertifikat Kompetensi TI &amp; CLCP</h3>
+            <div class="edu-meta" data-i18n="edu.certM">Diperkuat 10+ tahun praktik langsung di ERP, BI &amp; rekayasa otomasi</div>
           </div>
           <div class="edu-cell">
-            <div class="edu-k">Bahasa</div>
+            <div class="edu-k" data-i18n="edu.langK">Bahasa</div>
             <div class="lang-pair">
-              <div><strong>Bahasa Indonesia</strong><span>Native — pelaporan &amp; komunikasi eksekutif</span></div>
-              <div><strong>Bahasa Inggris</strong><span>Basic — dokumentasi teknis, ERP &amp; korespondensi tertulis</span></div>
+              <div><strong data-i18n="edu.idN">Bahasa Indonesia</strong><span data-i18n="edu.idD">Native — pelaporan &amp; komunikasi eksekutif</span></div>
+              <div><strong data-i18n="edu.enN">Bahasa Inggris</strong><span data-i18n="edu.enD">Basic — dokumentasi teknis, ERP &amp; korespondensi tertulis</span></div>
             </div>
           </div>
         </div>
@@ -764,9 +840,9 @@
   <footer class="site-footer" id="kontak">
     <div class="shell footer-top">
       <div class="footer-left">
-        <div class="mono-kicker">06 · KONTAK</div>
-        <h2>Mari berdiskusi mengenai peran Data Analyst, Pelaporan, atau Operational Systems.</h2>
-        <p>Tersedia untuk kesempatan penuh waktu maupun kolaborasi sistem operasional dan otomasi data.</p>
+        <div class="mono-kicker" data-i18n="sec6.kicker">06 · KONTAK</div>
+        <h2 data-i18n="sec6.title">Mari berdiskusi mengenai peran Data Analyst, Pelaporan, atau Operational Systems.</h2>
+        <p data-i18n="sec6.desc">Tersedia untuk kesempatan penuh waktu maupun kolaborasi sistem operasional dan otomasi data.</p>
       </div>
 
       <div class="footer-right">
@@ -781,7 +857,7 @@
 
     <div class="shell footer-bottom">
       <span>© 2026 Devry Rizkie Handayani — Bogor, Indonesia</span>
-      <span>Statis, ringan (&lt;130 KB), dan siap cetak A4 PDF</span>
+      <span data-i18n="sec6.meta">Statis, cepat, mendukung ID/EN &amp; CV PDF standar ATS</span>
     </div>
   </footer>
 
@@ -804,16 +880,14 @@
         <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
         <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
       </svg>
-      <span>Karya</span>
+      <span data-i18n="mbar.works">Karya</span>
     </a>
-    <button type="button" id="mobilePrintBtn">
+    <a id="mobilePdfLink" href="assets/CV_Devry_Rizkie_Handayani_ID.pdf" download>
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polyline points="6 9 6 2 18 2 18 9"/>
-        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
-        <rect x="6" y="14" width="12" height="8"/>
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
       </svg>
-      <span>PDF</span>
-    </button>
+      <span>CV PDF</span>
+    </a>
   </nav>
 
   <!-- SLIDE-OVER DOSSIER DRAWER -->
@@ -828,6 +902,29 @@
     </div>
     <div class="drawer-body" id="drawerBody"></div>
   </aside>
+
+  <!-- COMMAND PALETTE (Ctrl+K Quick Search) -->
+  <div class="cmd-backdrop" id="cmdBackdrop" hidden>
+    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Pencarian cepat portofolio">
+      <div class="cmd-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" id="cmdInput" autocomplete="off" spellcheck="false" placeholder="Cari proyek, skill (SAP, Next.js, Flutter, iDempiere), atau aksi...">
+        <button type="button" class="cmd-esc" id="cmdCloseBtn">ESC</button>
+      </div>
+      <div class="cmd-results" id="cmdResults"></div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN SCREENSHOT LIGHTBOX -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Pratinjau gambar layar penuh">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Tutup pratinjau">✕</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="">
+      <figcaption id="lightboxCap"></figcaption>
+    </figure>
+  </div>
 
   <script src="script.js"></script>
 </body>
