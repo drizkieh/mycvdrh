@@ -1,51 +1,47 @@
 (() => {
   'use strict';
 
-  /* ── Theme Toggle (Default: Crisp Light Body + Dark Executive Masthead) ── */
+  /* ── Theme Toggle (Default: Crisp Paper Body + Matte Charcoal Hero) ── */
   const root = document.documentElement;
-  const themeToggle = document.getElementById('themeToggle');
   const savedTheme = localStorage.getItem('cv-theme');
   if (savedTheme === 'dark' || savedTheme === 'light') {
     root.setAttribute('data-theme', savedTheme);
   }
 
-  themeToggle?.addEventListener('click', () => {
-    const current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-    const next = current === 'dark' ? 'light' : 'dark';
+  document.getElementById('themeToggle')?.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
     localStorage.setItem('cv-theme', next);
   });
 
-  /* ── Print / Save PDF Triggers ── */
+  /* ── Print / Save PDF ── */
   const triggerPrint = () => window.print();
-  ['printBtn', 'heroPrintBtn', 'mobilePrintBtn'].forEach(id => {
+  ['printBtn', 'mobilePrintBtn'].forEach(id => {
     document.getElementById(id)?.addEventListener('click', triggerPrint);
   });
 
-  /* ── Mobile Menu Drawer ── */
-  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  /* ── Mobile Navigation ── */
+  const burger = document.getElementById('mobileMenuBtn');
   const mobileNav = document.getElementById('mobileNav');
-  if (mobileMenuBtn && mobileNav) {
-    mobileMenuBtn.addEventListener('click', () => {
-      const willOpen = mobileNav.hidden;
-      mobileNav.hidden = !willOpen;
-      mobileMenuBtn.setAttribute('aria-expanded', String(willOpen));
+  if (burger && mobileNav) {
+    burger.addEventListener('click', () => {
+      const open = mobileNav.hidden;
+      mobileNav.hidden = !open;
+      burger.setAttribute('aria-expanded', String(open));
     });
-
-    mobileNav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
+    mobileNav.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
         mobileNav.hidden = true;
-        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        burger.setAttribute('aria-expanded', 'false');
       });
     });
   }
 
-  /* ── Active Topbar Navigation Link on Scroll ── */
-  const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
-  const targets = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-
-  if ('IntersectionObserver' in window && targets.length) {
-    const observer = new IntersectionObserver(
+  /* ── Active Navigation Highlight ── */
+  const navLinks = Array.from(document.querySelectorAll('.nav-menu a'));
+  const observed = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window && observed.length) {
+    const io = new IntersectionObserver(
       entries => {
         entries.forEach(entry => {
           if (!entry.isIntersecting) return;
@@ -55,21 +51,21 @@
       },
       { rootMargin: '-25% 0px -60% 0px', threshold: 0 }
     );
-    targets.forEach(sec => observer.observe(sec));
+    observed.forEach(el => io.observe(el));
   }
 
-  /* ── Copy Email Helper ── */
+  /* ── Copy Email Inline ── */
   document.querySelectorAll('[data-copy]').forEach(btn => {
     btn.addEventListener('click', async () => {
       const val = btn.getAttribute('data-copy');
       if (!val) return;
       try {
         await navigator.clipboard.writeText(val);
-        const old = btn.textContent;
+        const orig = btn.textContent;
         btn.textContent = 'Tersalin';
         btn.classList.add('is-copied');
         setTimeout(() => {
-          btn.textContent = old;
+          btn.textContent = orig;
           btn.classList.remove('is-copied');
         }, 1800);
       } catch {
@@ -78,241 +74,309 @@
     });
   });
 
-  /* ── Portfolio Filter (Covers both Featured + 3-Col Grid) ── */
-  const filterBtns = Array.from(document.querySelectorAll('.ftab'));
-  const allProjectCards = Array.from(document.querySelectorAll('[data-project]'));
-  const featuredGrid = document.getElementById('featuredGrid');
+  /* ── Category Filter (Flagship + Complete Index) ── */
+  const filterBtns = Array.from(document.querySelectorAll('.fbtn'));
+  const allItems = Array.from(document.querySelectorAll('[data-project]'));
+  const flagshipGrid = document.getElementById('flagshipGrid');
+  const indexWrapper = document.querySelector('.index-wrapper');
 
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      const filter = btn.dataset.filter;
+      const cat = btn.dataset.filter;
       filterBtns.forEach(b => {
         const active = b === btn;
         b.classList.toggle('is-active', active);
         b.setAttribute('aria-selected', String(active));
       });
 
-      let visibleFeatured = 0;
-      allProjectCards.forEach(card => {
-        const match = filter === 'all' || card.dataset.category === filter;
-        card.classList.toggle('is-hidden', !match);
-        if (match && card.classList.contains('featured-card')) visibleFeatured++;
+      let flagshipVisible = 0;
+      let indexVisible = 0;
+      allItems.forEach(el => {
+        const match = cat === 'all' || el.dataset.category === cat;
+        el.classList.toggle('is-hidden', !match);
+        if (match && el.classList.contains('flagship-item')) flagshipVisible++;
+        if (match && el.classList.contains('sys-row')) indexVisible++;
       });
 
-      if (featuredGrid) {
-        featuredGrid.style.display = visibleFeatured > 0 ? '' : 'none';
-      }
+      if (flagshipGrid) flagshipGrid.style.display = flagshipVisible > 0 ? '' : 'none';
+      if (indexWrapper) indexWrapper.style.display = indexVisible > 0 ? '' : 'none';
     });
   });
 
-  /* ── Verified Case Study Data ── */
-  const CASE_STUDIES = {
+  /* ── Complete Verified Case Study Catalog (12 Systems) ── */
+  const CATALOG = {
     'pr-tracker': {
-      badge: 'Production · Internal',
-      badgeClass: 'pill-prod',
+      cat: 'Operasional · VPS Production',
       year: '2026',
-      title: 'PR–PO Tracker & Auto-PR Pipeline',
-      subtitle: 'Sistem pelacakan Purchase Request & Purchase Order proyek infrastruktur Telco',
+      title: 'PR–PO Tracker Web & Auto-PR Pipeline',
+      sub: 'Pusat kendali PR–PO proyek infrastruktur Telco yang berjalan 24/7 di Ubuntu VPS',
       problem:
-        'Pelacakan ratusan hingga ribuan item PR dan PO sebelumnya tersebar di beberapa file Excel dan portal eksternal sehingga rawan selisih data, sulit memantau pending approval secara langsung, dan memakan waktu lama saat menarik laporan status per site.',
-      solution: [
-        'Membangun web app terpusat berbasis <strong>FastAPI + SQLite + Pandas</strong> yang berjalan sebagai service produksi di VPS Linux.',
-        'Merancang arsitektur <strong>Hybrid Scraping</strong> (pengambilan data cepat via API + session cache, dengan fallback Selenium otomatis jika sesi berakhir).',
-        'Menyediakan modul <strong>Auto-PR Runner</strong> lengkap dengan riwayat batch, log eksekusi, dan ringkasan pending approval langsung di dashboard.',
-        'Menyediakan ekspor Excel terstruktur dengan agregasi nilai per Site ID maupun per line item untuk kebutuhan finance dan tim delivery.'
+        'Pelacakan ratusan hingga ribuan item PR dan PO sebelumnya tersebar di file Excel terpisah dan portal eksternal, menyulitkan pemantauan pending approval secara langsung serta menyita waktu saat menyusun laporan pagu per Site ID.',
+      arch: [
+        'Dibangun dengan <strong>FastAPI + SQLite + Pandas</strong> dan di-deploy di Ubuntu Linux VPS di belakang <strong>Nginx Reverse Proxy</strong> dan <strong>Systemd auto-restart</strong>.',
+        'Memiliki tiga modul utama: <strong>Dashboard Tracker</strong>, <strong>Project Hub</strong> (agregasi pagu multi-vendor & mapping Site ID), dan <strong>Executive Summary</strong>.',
+        'Arsitektur <strong>Hybrid Scraping</strong>: menarik data cepat lewat API dengan session cache, otomatis fallback ke Selenium jika sesi kedaluwarsa.',
+        'Dilengkapi <strong>Auto-PR Runner V2 (Headless VPS)</strong>, manajemen batch log, <strong>Cron Job terjadwal jam 06:00 &amp; 18:00</strong>, notifikasi WhatsApp otomatis, serta ekspor Excel per Site ID dan per line item.'
       ],
       impact:
-        'Memusatkan status PR–PO dalam satu dashboard real-time, mempercepat pengecekan status per site dari hitungan menit menjadi detik, serta mengurangi pengecekan manual berulang.',
-      stack: ['Python', 'FastAPI', 'SQLite', 'Pandas', 'OpenPyXL', 'Hybrid API + Selenium', 'Linux VPS (Systemd)'],
-      url: null,
-      internalNote: 'Sistem internal operasional perusahaan — akses publik dibatasi demi kerahasiaan data proyek.'
+        'Menggantikan pengecekan manual yang lambat menjadi dashboard real-time 24 jam yang langsung dipakai tim delivery dan finance.',
+      stack: ['Python', 'FastAPI', 'SQLite', 'Pandas', 'OpenPyXL', 'Nginx', 'Systemd', 'Cron', 'Hybrid API + Selenium'],
+      links: [],
+      note: 'Berjalan di server internal produksi perusahaan — akses publik dibatasi demi kerahasiaan data proyek.'
     },
-    'bast-approval': {
-      badge: 'Production · Internal',
-      badgeClass: 'pill-prod',
+    'rmh-facility': {
+      cat: 'Full-Stack · Next.js 16 & Prisma',
       year: '2026',
-      title: 'Portal Approval BAST & Invoice Mitra',
-      subtitle: 'Digitalisasi alur verifikasi BAST dan pengajuan tagihan mitra dari PR/PO selesai',
+      title: 'RMH Facility Hub',
+      sub: 'Sistem manajemen kebersihan & operasional gedung bertingkat berbasis Next.js 16 + Supabase',
       problem:
-        'Proses verifikasi BAST dan kelengkapan dokumen tagihan mitra sering tersendat karena perpindahan berkas manual melalui email/chat, sulit melacak status revisi, dan rawan dokumen tercecer sebelum penagihan.',
-      solution: [
-        'Membangun portal web berbasis <strong>FastAPI, Jinja2, dan SQLite</strong> dengan pemisahan akses untuk mitra dan tim verifikasi internal.',
-        'Menyusun alur kerja terstruktur: <strong>PR/PO selesai → unggah dokumen BAST → review &amp; approval berjenjang → siap invoice</strong>.',
-        'Menambahkan pembuatan <strong>QR Code verifikasi</strong> pada dokumen serta ekspor rekap Excel (OpenPyXL).',
-        'Dilengkapi automated test suite (<code>pytest</code>) untuk menjaga kestabilan alur persetujuan dan status dokumen.'
+        'Checklist kebersihan dan pemeliharaan gedung sebelumnya bergantung pada form kertas manual sehingga supervisor sulit memverifikasi bukti pengerjaan real-time maupun menindaklanjuti kerusakan fasilitas.',
+      arch: [
+        'Arsitektur modern menggunakan <strong>Next.js 16 (App Router), React 19, TypeScript 5, dan Tailwind CSS v4</strong> yang di-deploy ke Vercel region Singapore (<code>sin1</code>).',
+        'Skema relasional <strong>PostgreSQL (Supabase) + Prisma ORM 6.4</strong> (7 model: User, Area, Task, TaskSchedule, TaskInstance, TaskPhoto, TaskFinding) dengan 3 peran RBAC (Admin, Supervisor, OB).',
+        'Alur petugas lapangan: auto-generate tugas harian (10 area riil &amp; 30+ jenis tugas), live camera <em>Before &amp; After</em> dengan kompresi sisi client ke <strong>Supabase Storage</strong>, serta pelaporan temuan insiden (Low/Medium/High).',
+        'Autentikasi aman menggunakan HTTP-Only JWT Cookie (<code>jose</code> &amp; <code>bcryptjs</code>) plus fitur rekap harian dan cetak PDF untuk supervisor.'
       ],
       impact:
-        'Membuat alur persetujuan BAST mitra transparan dan terdokumentasi rapi, memangkas waktu bolak-balik konfirmasi status berkas antar tim.',
-      stack: ['Python', 'FastAPI', 'Jinja2', 'SQLite', 'QRCode', 'OpenPyXL', 'Pytest'],
-      url: null,
-      internalNote: 'Aplikasi internal untuk kolaborasi operasional dengan mitra — demo tersedia saat sesi wawancara.'
-    },
-    'assignment-rekon': {
-      badge: 'Production · Internal',
-      badgeClass: 'pill-prod',
-      year: '2026',
-      title: 'Monitoring Assignment Mitra & Rekonsiliasi PR–PO',
-      subtitle: 'Konsolidasi dan pencocokan ribuan data site assignment lintas mitra',
-      problem:
-        'Data assignment site yang berasal dari berbagai mitra dan spreadsheet sumber memiliki format beragam, sehingga rekonsiliasi terhadap daftar PR/PO dan Project ID secara manual sangat rentan kesalahan.',
-      solution: [
-        'Menyusun skrip <strong>rekonsiliasi otomatis berbasis Python &amp; Pandas</strong> untuk mencocokkan ribuan baris dataset site terhadap master PR–PO dan Project ID.',
-        'Membangun antarmuka web monitoring di VPS Linux dengan mekanisme deploy aman yang memisahkan kode aplikasi dari database produksi.',
-        'Mendeteksi otomatis site yang belum memiliki Project ID, selisih status, maupun duplikasi penugasan.'
-      ],
-      impact:
-        'Mempercepat proses rekonsiliasi rutin lintas mitra dan memberikan visibilitas instan terhadap data site yang membutuhkan tindak lanjut administrasi.',
-      stack: ['Python', 'Pandas', 'OpenPyXL', 'Web Dashboard', 'Linux VPS', 'Deploy Automation'],
-      url: null,
-      internalNote: 'Berjalan di lingkungan produksi internal — alur arsitektur dapat dijelaskan rinci saat diskusi.'
-    },
-    'erp-automation': {
-      badge: 'Automation · Internal',
-      badgeClass: 'pill-auto',
-      year: '2026',
-      title: 'ERP iDempiere & Outlook Automation Suite',
-      subtitle: 'Otomasi input transaksi ERP, harvesting AR Invoice, dan integrasi arsip email Outlook',
-      problem:
-        'Tim operasional menghabiskan banyak waktu untuk input berulang Sales Order (Header &amp; Line) ke WebUI iDempiere, menarik data AR Invoice, menyusun email permintaan invoice, serta menelusuri lampiran kontrak lama di Outlook.',
-      solution: [
-        '<strong>Auto-Input SO iDempiere:</strong> Skrip Python dengan sesi Chrome persisten untuk mengisi SO Header &amp; Line otomatis dari template Excel tervalidasi.',
-        '<strong>AR Invoice Harvester:</strong> Ekstraksi data invoice terstruktur ke Excel untuk kebutuhan rekonsiliasi bulanan.',
-        '<strong>Outlook Classic MCP &amp; COM Tools:</strong> Server MCP lokal (read-only via <code>win32com</code>) dan skrip pencarian cepat untuk menelusuri riwayat Business Case, nomor SO, dan lampiran kontrak.',
-        '<strong>Invoice Draft Generator:</strong> Pembuatan draft email permintaan invoice otomatis beserta nomor SO dan lampiran.'
-      ],
-      impact:
-        'Mengubah pekerjaan administratif berulang yang sebelumnya memakan waktu berjam-jam menjadi proses terotomatisasi yang konsisten dan minim human error.',
-      stack: ['Python', 'Selenium / Chrome Profile', 'Win32COM (Outlook)', 'MCP Server', 'OpenPyXL'],
-      url: null,
-      internalNote: 'Dijalankan secara lokal demi keamanan akses ERP dan mailbox perusahaan.'
-    },
-    'telecom-deck': {
-      badge: 'Automation · Internal',
-      badgeClass: 'pill-auto',
-      year: '2026',
-      title: 'Executive Telecom Dashboard & Auto-PPTX',
-      subtitle: 'Dashboard monitoring e-BAST & cashflow dengan generator slide presentasi otomatis',
-      problem:
-        'Menyiapkan slide presentasi evaluasi operasional bulanan dari data e-BAST dan cashflow membutuhkan proses copy-paste grafik dan tabel berulang setiap periode pelaporan.',
-      solution: [
-        'Membangun dashboard web berbasis <strong>Flask + Pandas + NumPy</strong> yang memisahkan modul kalkulasi <code>ebast_service</code> dan <code>cashflow_service</code>.',
-        'Mengintegrasikan modul <code>ppt_generator.py</code> berbasis <strong>python-pptx</strong> untuk menghasilkan deck presentasi PowerPoint lengkap langsung dari olahan data terbaru.'
-      ],
-      impact:
-        'Memastikan angka di dashboard dan slide presentasi manajemen selalu sinkron sekaligus memangkas waktu persiapan materi rapat.',
-      stack: ['Python', 'Flask', 'Pandas', 'NumPy', 'python-pptx', 'Gunicorn'],
-      url: null,
-      internalNote: 'Sistem internal analitik manajemen — format output deck dapat didemokan dengan data sampel.'
-    },
-    'sitemaping': {
-      badge: 'Live Demo',
-      badgeClass: 'pill-live',
-      year: '2026',
-      title: 'Site Mapping Tool (Round Robin)',
-      subtitle: 'Distribusi site proyek ke teknisi lapangan secara adil per regional',
-      problem:
-        'Pembagian daftar site ke teknisi lapangan secara manual di spreadsheet memakan waktu lama dan berisiko menimbulkan ketimpangan beban kerja antar teknisi dalam satu regional.',
-      solution: [
-        'Pengguna mengunggah dua file: <strong>Data Site</strong> (daftar site + regional) dan <strong>Data Tim</strong> (teknisi + jabatan + kontak).',
-        'Sistem membagi site secara merata per regional menggunakan algoritma <strong>Round Robin</strong>.',
-        'Hasil pemetaan langsung dapat diunduh ke <strong>Excel (.xlsx)</strong> via SheetJS serta tercatat ke dashboard histori Google Sheets.',
-        'Dilengkapi proteksi <strong>PIN gate</strong> untuk membatasi akses operasional tim.'
-      ],
-      impact:
-        'Menghilangkan pembagian manual di spreadsheet dan menjamin distribusi beban kerja teknisi yang merata di setiap wilayah.',
-      stack: ['JavaScript (Vanilla)', 'SheetJS', 'Google Sheets API', 'HTML / CSS', 'GitHub Pages'],
-      url: 'https://drizkieh.github.io/sitemaping/',
-      internalNote: null
+        'Mendigitalkan 100% operasional kebersihan gedung dengan bukti foto terverifikasi dan mempercepat pelaporan temuan kerusakan fasilitas.',
+      stack: ['Next.js 16', 'React 19', 'TypeScript 5', 'Tailwind v4', 'Prisma ORM', 'Supabase PostgreSQL & Storage', 'JWT/Jose', 'Vercel'],
+      links: [],
+      note: 'Aplikasi operasional internal — arsitektur database dan demo fitur dapat ditunjukkan saat wawancara.'
     },
     'stms': {
-      badge: 'Live Demo',
-      badgeClass: 'pill-live',
+      cat: 'Live Production · Vercel & Supabase',
       year: '2026',
-      title: 'Smart Timesheet Management System (STMS)',
-      subtitle: 'Pencatatan dan rekapitulasi timesheet operasional tim lapangan',
+      title: 'STMS — Smart Timesheet Management System (v2.2.0)',
+      sub: 'Aplikasi manajemen jam kerja bulanan & approval 3 tingkat konsultan proyek Telco',
       problem:
-        'Rekap absensi dan jam kerja tim proyek dari berbagai file terpisah menyulitkan verifikasi bulanan dan penelusuran riwayat approval.',
-      solution: [
-        'Merancang antarmuka web pencatatan timesheet yang terhubung ke backend API untuk menyimpan dan merekap data secara terpusat.',
-        'Mempermudah pemantauan kehadiran, aktivitas harian, serta proses persetujuan oleh koordinator proyek.'
+        'Rekap timesheet bulanan konsultan dengan periode cut-off khusus (tanggal 16–15) dan tanda tangan berjenjang sebelumnya berjalan lambat di spreadsheet manual dan rawan selisih kalkulasi jam kerja.',
+      arch: [
+        'Migrasi backend dari Google Sheets ke <strong>Supabase PostgreSQL</strong> dengan hosting <strong>Vercel Edge CDN</strong> — menurunkan waktu muat dari beberapa detik menjadi <strong>&lt; 0,5 detik</strong>.',
+        'Kalkulasi jam kerja presisi otomatis (<code>parseWorkHours</code>), filter periode cut-off fleksibel, serta alur persetujuan 3 tingkat: <strong>PM → Dept Head → Div Head</strong>.',
+        'Ekspor laporan resmi berformat Excel melalui <strong>ExcelJS</strong> serta <strong>Dual PDF Engine</strong> (opsi stempel digital approval vs format cetak bersih).'
       ],
       impact:
-        'Mempercepat proses konsolidasi timesheet bulanan dan meminimalkan keterlambatan pengumpulan laporan kehadiran tim.',
-      stack: ['HTML / CSS / JavaScript', 'REST API', 'VPS Linux', 'GitHub Pages'],
-      url: 'https://drizkieh.github.io/Timesheet-Management-System-TIS-/',
-      internalNote: null
+        'Mempercepat proses verifikasi dan persetujuan timesheet bulanan seluruh tim konsultan proyek dengan standar dokumen resmi.',
+      stack: ['SPA JavaScript ES6+', 'Tailwind CSS', 'Supabase PostgreSQL', 'ExcelJS', 'jsPDF', 'Vercel'],
+      links: [{ label: 'Buka Aplikasi Live ↗', url: 'https://timesheet-flax-nu.vercel.app/' }],
+      note: null
     },
-    'penomoran': {
-      badge: 'Live Demo',
-      badgeClass: 'pill-live',
+    'erp-rpa': {
+      cat: 'Enterprise RPA · ERP & Outlook',
       year: '2026',
-      title: 'Generator Penomoran & Utilitas Internal',
-      subtitle: 'Standardisasi penomoran dokumen dan micro-apps operasional harian',
+      title: 'ERP iDempiere, PRISCA & Outlook RPA Suite',
+      sub: 'Kumpulan otomasi transaksi ERP, scraping portal enterprise, dan integrasi email Outlook',
       problem:
-        'Penomoran dokumen internal secara manual rentan terjadi nomor ganda, salah format kode divisi/bulan, dan menyulitkan pengarsipan dokumen.',
-      solution: [
-        'Membangun web tool ringan untuk menghasilkan nomor dokumen internal sesuai format standar perusahaan secara konsisten.',
-        'Dikembangkan bersama utilitas operasional lain seperti <strong>Smart Settlement</strong> dan <strong>Form Pemakaian Mobil</strong> untuk menertibkan alur administrasi harian.'
+        'Tim operasional menghadapi volume pekerjaan repetitif harian: input Sales Order ke ERP iDempiere, penarikan data AR Invoice, download ribuan dokumen eBAST PRIMA & PRISCA, hingga penyusunan puluhan email tagihan di Outlook.',
+      arch: [
+        '<strong>Auto-Input Sales Order iDempiere:</strong> Skrip Python dengan sesi Chrome persisten untuk mengisi SO Header &amp; Line otomatis dari template Excel tervalidasi.',
+        '<strong>AR Invoice Harvester:</strong> Ekstraksi otomatis data AR Invoice ERP ke file Excel siap rekonsiliasi.',
+        '<strong>eBAST PRIMA &amp; PRISCA Scrapers:</strong> Menggunakan <strong>Chrome Remote Debugging (port 9222)</strong> dengan <strong>Checkpoint Recovery</strong> agar proses bisa dilanjutkan tanpa ulang dari awal, termasuk auto-rename folder/dokumen BAST.',
+        '<strong>Outlook Win32COM Invoice Drafter &amp; MCP Server:</strong> Membuat puluhan draft email resmi lengkap dengan tabel HTML, link SharePoint, 16 CC, log anti-duplikasi, plus <strong>Outlook Classic MCP Server</strong> lokal (read-only) untuk penelusuran kontrak &amp; Business Case.'
       ],
       impact:
-        'Menghilangkan kesalahan format dan duplikasi nomor dokumen serta mempercepat pengarsipan administrasi.',
-      stack: ['HTML / CSS / JavaScript', 'Standardisasi SOP', 'GitHub Pages'],
-      url: 'https://drizkieh.github.io/generator-penomoran/',
-      internalNote: null
+        'Memangkas berjam-jam pekerjaan administratif manual harian menjadi eksekusi otomatis yang konsisten dan minim human error.',
+      stack: ['Python', 'Selenium WebDriver', 'Chrome CDP 9222', 'Win32COM (Outlook)', 'MCP Server', 'Pandas', 'OpenPyXL'],
+      links: [],
+      note: 'Dijalankan lokal dan di server internal demi keamanan akses ERP serta mailbox perusahaan.'
+    },
+    'bast-approval': {
+      cat: 'Operasional · Internal VPS',
+      year: '2026',
+      title: 'Portal Approval BAST & Invoice Mitra',
+      sub: 'Digitalisasi alur verifikasi BAST dan pengajuan tagihan mitra dari PR/PO selesai',
+      problem:
+        'Verifikasi berkas BAST mitra melalui email dan chat membuat status revisi sulit dilacak dan berkas rawan tercecer sebelum masuk tahap pengajuan invoice.',
+      arch: [
+        'Dibangun dengan <strong>FastAPI, Jinja2, dan SQLite</strong> dengan pemisahan akses antara mitra dan tim verifikasi internal.',
+        'Mengatur alur resmi: <strong>PR/PO Done → Site RFS → Submit BAST → Review &amp; Approval → Siap Invoice</strong>.',
+        'Menghasilkan <strong>QR Code verifikasi</strong>, rekap Excel (<code>openpyxl</code>), dan dilengkapi test suite <code>pytest</code>.'
+      ],
+      impact:
+        'Memberikan visibilitas penuh status persetujuan BAST tiap mitra dan mempercepat siklus verifikasi sebelum penagihan.',
+      stack: ['Python', 'FastAPI', 'Jinja2', 'SQLite', 'QRCode', 'OpenPyXL', 'Pytest'],
+      links: [],
+      note: 'Aplikasi internal untuk koordinasi verifikasi berkas mitra.'
+    },
+    'ebast-rerouting': {
+      cat: 'Workflow & Rule Engine',
+      year: '2026',
+      title: 'eBAST Approval Rerouting & Follow-Up Engine v4.0',
+      sub: 'Mesin audit otomatis rute approval ribuan dokumen eBAST Telkominfra',
+      problem:
+        'Ribuan dokumen eBAST sering tertahan karena salah penunjukan PIC reviewer di portal, sementara pengecekan rute satu per satu secara manual tidak efisien.',
+      arch: [
+        'Dibangun dengan <strong>Python Flask, Pandas, OpenPyXL, dan Google Sheets API</strong> dengan mesin aturan kustom (<code>rules.json</code> &amp; <code>master_data.json</code>).',
+        'Mendeteksi otomatis status <em>SALAH_RUTE</em> vs <em>SESUAI_RUTE</em>, mengelompokkan dokumen pending per PIC reviewer, dan menyusun draf follow-up WhatsApp yang menyesuaikan jam kerja.'
+      ],
+      impact:
+        'Mempercepat deteksi hambatan approval di ribuan dokumen eBAST sehingga tindak lanjut ke PIC jauh lebih tepat sasaran.',
+      stack: ['Python Flask', 'Pandas', 'OpenPyXL', 'Google Sheets API', 'Custom Rules Engine'],
+      links: [],
+      note: 'Sistem internal operasional audit approval eBAST.'
+    },
+    'form-mobil': {
+      cat: 'Live Production · Supabase & Canvas',
+      year: '2026',
+      title: 'Form Pemakaian & Pengembalian Mobil Lapangan',
+      sub: 'Aplikasi inspeksi kendaraan operasional 4 sisi dengan tanda tangan digital dan approval',
+      problem:
+        'Peminjaman mobil operasional lapangan membutuhkan bukti kondisi bodi kendaraan, level BBM, kelengkapan darurat, dan foto SIM yang sah namun sebelumnya dicatat manual di kertas.',
+      arch: [
+        'Interaksi <strong>HTML5 Canvas API</strong> untuk penandaan kondisi bodi mobil 4 sisi (Depan, Samping, Belakang, Atas) dan tanda tangan digital langsung di layar HP.',
+        'Backend <strong>Supabase PostgreSQL</strong> &amp; <strong>Supabase Storage Bucket</strong> untuk upload foto SIM, lengkap dengan Fuel Gauge, notifikasi email, dashboard approval dua tingkat, serta cetak PDF via <code>html2canvas</code> + <code>jsPDF</code>.'
+      ],
+      impact:
+        'Menertibkan kontrol aset kendaraan operasional dengan bukti inspeksi digital cepat (&lt;100ms response) dan rekam jejak approval yang jelas.',
+      stack: ['HTML5 Canvas', 'JavaScript ES6+', 'Supabase PostgreSQL', 'Supabase Storage', 'html2canvas', 'jsPDF'],
+      links: [{ label: 'Buka Aplikasi Live ↗', url: 'https://tisdelivery.github.io/Form_Pemakaian_Mobil/' }],
+      note: null
+    },
+    'casys': {
+      cat: 'Live Production · Zero-Dependency SPA',
+      year: '2026',
+      title: 'CASYS — Cash Advance & Expense Settlement System',
+      sub: 'Sistem kendali dana talangan (Cash Advance) dan settlement struk proyek lapangan',
+      problem:
+        'Pengelolaan dana talangan proyek lapangan rentan melampaui plafon anggaran dan struk fisik sering hilang sebelum masuk tahap pertanggungjawaban keuangan.',
+      arch: [
+        'Single-Page Application tanpa ketergantungan framework berat (HTML5, CSS3 Dark/Light, Vanilla JS) agar cepat diakses di jaringan lapangan.',
+        'Terhubung ke <strong>Google Apps Script REST API</strong>, database <strong>Google Sheets</strong>, dan arsip bukti struk otomatis ke <strong>Google Drive</strong>.',
+        'Dilengkapi RBAC Admin vs Project Manager, validasi plafon budget otomatis (mencegah over-budget), serta visualisasi grafik pengeluaran per kategori.'
+      ],
+      impact:
+        'Mempermudah pelacakan realisasi dana talangan per site dan mengamankan arsip digital seluruh struk operasional proyek.',
+      stack: ['HTML5 / CSS3', 'Vanilla JS ES6+', 'Google Apps Script API', 'Google Sheets DB', 'Google Drive Storage'],
+      links: [{ label: 'Buka Aplikasi Live ↗', url: 'https://drizkieh.github.io/settlement/' }],
+      note: null
+    },
+    'pharmaflow': {
+      cat: 'ERP & Smart POS Prototype',
+      year: '2026',
+      title: 'PharmaFlow — Pharmacy ERP & Smart POS',
+      sub: 'Platform sistem informasi manajemen apotek dan rantai pasok berarsitektur Local-First',
+      problem:
+        'Apotek membutuhkan kasir cepat yang tetap berjalan meski koneksi internet tidak stabil, sekaligus kendali ketat pemisahan stok gudang, obat kedaluwarsa, dan hutang distributor (PBF).',
+      arch: [
+        'Dirancang dengan arsitektur <strong>Local-First Multi-Tenant</strong> berbasis <strong>IndexedDB &amp; LocalStorage</strong>.',
+        'Memisahkan stok <strong>Gudang Utama vs Etalase POS</strong>, mendukung transaksi OTC dan racikan resep dokter (kalkulasi tuslah &amp; embalase), alur pengadaan <em>PR → PO → GR</em> dengan gatekeeper APJ, peringatan FEFO/ED, dan pelacakan Accounts Payable PBF.'
+      ],
+      impact:
+        'Menjadi cetak biru ERP ritel farmasi lengkap mulai dari arsitektur sistem, logika bisnis, hingga dokumen proposal dan kalkulasi ROI.',
+      stack: ['Local-First Architecture', 'IndexedDB', 'Modular JS ES6+', 'Tailwind CSS', 'Mermaid Visualizer'],
+      links: [],
+      note: 'Prototipe produk ERP & POS lengkap dengan dokumentasi arsitektur dan user guide.'
+    },
+    'assignment-telecom': {
+      cat: 'Operasional · Data & Auto-Reporting',
+      year: '2026',
+      title: 'Monitoring Assignment Mitra & Telecom Auto-PPTX Dashboard',
+      sub: 'Rekonsiliasi ribuan site assignment lintas mitra dan generator deck presentasi manajemen',
+      problem:
+        'Data assignment dari berbagai spreadsheet mitra memiliki struktur beragam sehingga sulit dicocokkan terhadap PR/PO, sementara materi rapat bulanan e-BAST & cashflow selalu dibuat manual.',
+      arch: [
+        '<strong>Monitoring Assignment Mitra:</strong> Skrip rekonsiliasi <strong>Python + Pandas</strong> dan dashboard web di VPS untuk mencocokkan ribuan site terhadap master PR–PO dan menandai otomatis site tanpa Project ID.',
+        '<strong>Telecom Rollout Dashboard:</strong> Aplikasi <strong>Flask + Pandas + NumPy</strong> yang memisahkan layanan <code>ebast_service</code> &amp; <code>cashflow_service</code> serta menghasilkan slide PowerPoint (<code>.pptx</code>) otomatis via <strong>python-pptx</strong>.'
+      ],
+      impact:
+        'Menjaga sinkronisasi angka dashboard dan slide presentasi manajemen serta mempercepat deteksi anomali data assignment lintas mitra.',
+      stack: ['Python', 'Flask', 'Pandas', 'NumPy', 'python-pptx', 'OpenPyXL', 'Linux VPS'],
+      links: [],
+      note: 'Sistem internal operasional & pelaporan manajemen.'
+    },
+    'ops-utilities': {
+      cat: 'Live Tools & Operational Utilities',
+      year: '2026',
+      title: 'Site Mapping Tool, Generator Nomor Bulk & PO Item Splitter',
+      sub: 'Kumpulan utilitas web penunjang operasional harian tim proyek',
+      problem:
+        'Tugas harian seperti pembagian site ke teknisi, penomoran dokumen BAUT/BAPP/BAST massal, dan pemecahan item PO/draft PR dari teks acak sering memakan waktu dan rentan duplikasi.',
+      arch: [
+        '<strong>Site Mapping Tool:</strong> Distribusi site otomatis ke teknisi per regional dengan algoritma <strong>Round Robin</strong>, ekspor Excel (<code>SheetJS</code>), histori Google Sheets, dan PIN gate.',
+        '<strong>Generator Nomor Dokumen Bulk:</strong> Menghasilkan hingga 50 nomor Activity ID resmi sekaligus bebas tabrakan nomor urut menggunakan <strong>Google Apps Script LockService</strong> dan format bulan romawi.',
+        '<strong>PO Item Splitter v4 &amp; Cek Item PR:</strong> Web tool &amp; parser Regex untuk mengekstrak pola Site ID, memetakan vendor, dan memecah draft PR per site secara instan.'
+      ],
+      impact:
+        'Menghilangkan pembagian manual, duplikasi nomor dokumen, serta mempercepat persiapan draft PR lapangan.',
+      stack: ['JavaScript', 'SheetJS', 'Google Apps Script LockService', 'Regex', 'Flask', 'GitHub Pages'],
+      links: [
+        { label: 'Buka Site Mapping ↗', url: 'https://drizkieh.github.io/sitemaping/' },
+        { label: 'Buka Generator Nomor ↗', url: 'https://drizkieh.github.io/generator-penomoran/' }
+      ],
+      note: null
+    },
+    'bots-hardware-3d': {
+      cat: 'Bots, Hardware Integration & WebGL',
+      year: '2026',
+      title: 'OpenWA Bot, ZKTeco Biometric Tool & Kage 3D WebGL',
+      sub: 'Eksplorasi integrasi WhatsApp automation, perangkat absensi jaringan, dan WebGL 3D',
+      problem:
+        'Kebutuhan pengiriman notifikasi rekap langsung ke WhatsApp PIC, penarikan data audit mesin absensi biometrik jaringan lokal, serta proyek kreatif interaktif 3D berbasis browser.',
+      arch: [
+        '<strong>OpenWA Bot:</strong> Integrasi <code>@open-wa/wa-automate</code> (Node.js) dengan QR session persistence dan perintah rekap/auto-dispatch pesan status PIC.',
+        '<strong>ZKTeco Fingerprint CLI Tool:</strong> Skrip Python berbasis <code>pyzk</code> untuk membaca metadata perangkat, daftar user, dan menarik 23.000+ log absensi ke CSV/JSON secara read-only untuk audit.',
+        '<strong>Kage 3D Experience:</strong> Website interaktif berbasis <strong>Three.js &amp; WebGL Shaders</strong>, scroll-scene 3D, personalisasi tamu, dan sinkronisasi dua arah RSVP ke Google Sheets.'
+      ],
+      impact:
+        'Menunjukkan fleksibilitas teknis di luar analitik data murni — mulai dari integrasi perangkat LAN, messaging bot, hingga rendering WebGL.',
+      stack: ['Node.js (@open-wa)', 'Python (pyzk)', 'Three.js', 'WebGL Shaders', 'Google Apps Script'],
+      links: [{ label: 'Buka Kage 3D Live ↗', url: 'https://devrytitin-story.github.io/wedding/' }],
+      note: null
     }
   };
 
-  /* ── Case Study Drawer ── */
+  /* ── Slide-Over Drawer Logic ── */
   const drawer = document.getElementById('drawer');
   const backdrop = document.getElementById('drawerBackdrop');
   const drawerBody = document.getElementById('drawerBody');
-  const drawerBadge = document.getElementById('drawerBadge');
+  const drawerCat = document.getElementById('drawerCat');
   const drawerYear = document.getElementById('drawerYear');
   const drawerClose = document.getElementById('drawerClose');
-  let lastFocused = null;
+  let lastFocus = null;
 
   function openDrawer(key) {
-    const item = CASE_STUDIES[key];
+    const item = CATALOG[key];
     if (!item || !drawer || !backdrop) return;
 
-    lastFocused = document.activeElement;
-    drawerBadge.textContent = item.badge;
-    drawerBadge.className = `pill ${item.badgeClass}`;
+    lastFocus = document.activeElement;
+    drawerCat.textContent = item.cat;
     drawerYear.textContent = item.year;
 
-    const solutionHtml = item.solution.map(s => `<li>${s}</li>`).join('');
-    const stackHtml = item.stack.map(t => `<span>${t}</span>`).join('');
-    const noteHtml = item.internalNote ? `<p class="dr-note">${item.internalNote}</p>` : '';
-    const ctaHtml = item.url
-      ? `<div class="dr-cta-row"><a class="btn btn-accent" href="${item.url}" target="_blank" rel="noopener noreferrer">Buka Demo Live ↗</a></div>`
+    const archHtml = item.arch.map(a => `<li>${a}</li>`).join('');
+    const stackHtml = item.stack.map(s => `<span>${s}</span>`).join('');
+    const noteHtml = item.note ? `<div class="dr-note">${item.note}</div>` : '';
+    const linksHtml = item.links.length
+      ? `<div class="dr-cta-bar">${item.links
+          .map(l => `<a class="dr-cta-btn" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label}</a>`)
+          .join('')}</div>`
       : '';
 
     drawerBody.innerHTML = `
       <h2 class="dr-title" id="drawerTitle">${item.title}</h2>
-      <p class="dr-subtitle">${item.subtitle}</p>
+      <p class="dr-sub">${item.sub}</p>
 
-      <div class="dr-section">
-        <div class="dr-label">Masalah Operasional</div>
-        <p class="dr-text">${item.problem}</p>
+      <div class="dr-block">
+        <div class="dr-k">Latar Belakang Masalah</div>
+        <p class="dr-p">${item.problem}</p>
       </div>
 
-      <div class="dr-section">
-        <div class="dr-label">Solusi &amp; Arsitektur</div>
-        <ul class="dr-list">${solutionHtml}</ul>
+      <div class="dr-block">
+        <div class="dr-k">Arsitektur &amp; Implementasi</div>
+        <ul class="clean-list">${archHtml}</ul>
       </div>
 
-      <div class="dr-section">
-        <div class="dr-label">Dampak Bisnis</div>
+      <div class="dr-block">
+        <div class="dr-k">Dampak Operasional</div>
         <div class="dr-impact">${item.impact}</div>
       </div>
 
-      <div class="dr-section">
-        <div class="dr-label">Teknologi &amp; Tools</div>
-        <div class="exp-stack">${stackHtml}</div>
+      <div class="dr-block">
+        <div class="dr-k">Teknologi yang Dipakai</div>
+        <div class="inline-specs">${stackHtml}</div>
       </div>
 
       ${noteHtml}
-      ${ctaHtml}
+      ${linksHtml}
     `;
 
     drawer.hidden = false;
@@ -333,14 +397,14 @@
     setTimeout(() => {
       drawer.hidden = true;
       backdrop.hidden = true;
-      if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
     }, 230);
   }
 
-  allProjectCards.forEach(card => {
-    const key = card.dataset.project;
-    card.addEventListener('click', () => openDrawer(key));
-    card.addEventListener('keydown', e => {
+  allItems.forEach(el => {
+    const key = el.dataset.project;
+    el.addEventListener('click', () => openDrawer(key));
+    el.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         openDrawer(key);
@@ -350,13 +414,11 @@
 
   drawerClose?.addEventListener('click', closeDrawer);
   backdrop?.addEventListener('click', closeDrawer);
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeDrawer();
-  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
 
-  let startX = 0;
-  drawer?.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+  let sx = 0;
+  drawer?.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
   drawer?.addEventListener('touchend', e => {
-    if (e.changedTouches[0].clientX - startX > 80) closeDrawer();
+    if (e.changedTouches[0].clientX - sx > 80) closeDrawer();
   }, { passive: true });
 })();
