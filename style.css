@@ -2063,6 +2063,19 @@ button {
     padding-bottom: 64px;
   }
 
+  .wordmark-name {
+    font-size: 16.5px;
+    white-space: nowrap;
+  }
+
+  .nav-inner {
+    gap: 10px;
+  }
+
+  .nav-right {
+    gap: 6px;
+  }
+
   .wordmark-sep,
   .wordmark-loc,
   .nav-action,
