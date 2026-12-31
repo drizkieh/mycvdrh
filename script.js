@@ -287,17 +287,18 @@
     'ops-utilities': {
       cat: 'Live Tools & Operational Utilities',
       year: '2026',
-      title: 'Site Mapping Tool, Generator Nomor Bulk & PO Item Splitter',
-      sub: 'Kumpulan utilitas web penunjang operasional harian tim proyek',
+      title: 'Site Mapping, Generator Nomor Bulk, Draft PR & Dashboard Invoice',
+      sub: 'Kumpulan utilitas web penunjang operasional harian tim proyek & penagihan',
       problem:
-        'Tugas harian seperti pembagian site ke teknisi, penomoran dokumen BAUT/BAPP/BAST massal, dan pemecahan item PO/draft PR dari teks acak sering memakan waktu dan rentan duplikasi.',
+        'Tugas harian seperti pembagian site ke teknisi, penomoran dokumen BAUT/BAPP/BAST massal, pemecahan item PO/draft PR dari teks acak, serta pemantauan invoice sebelumnya memakan waktu dan rentan duplikasi.',
       arch: [
         '<strong>Site Mapping Tool:</strong> Distribusi site otomatis ke teknisi per regional dengan algoritma <strong>Round Robin</strong>, ekspor Excel (<code>SheetJS</code>), histori Google Sheets, dan PIN gate.',
         '<strong>Generator Nomor Dokumen Bulk:</strong> Menghasilkan hingga 50 nomor Activity ID resmi sekaligus bebas tabrakan nomor urut menggunakan <strong>Google Apps Script LockService</strong> dan format bulan romawi.',
-        '<strong>PO Item Splitter v4 &amp; Cek Item PR:</strong> Web tool &amp; parser Regex untuk mengekstrak pola Site ID, memetakan vendor, dan memecah draft PR per site secara instan.'
+        '<strong>PO Item Splitter v4 &amp; Generator Draft PR v4:</strong> Standalone HTML/JS tools &amp; parser Regex untuk mengekstrak pola Site ID, memetakan vendor, dan memecah draft PR per PDID/site secara instan.',
+        '<strong>Dashboard Invoice TIS (v1–v9) &amp; eBAST Dashboard:</strong> Iterasi dashboard pemantauan status invoice dan kelengkapan dokumen BAST.'
       ],
       impact:
-        'Menghilangkan pembagian manual, duplikasi nomor dokumen, serta mempercepat persiapan draft PR lapangan.',
+        'Menghilangkan pembagian manual, duplikasi nomor dokumen, serta mempercepat persiapan draft PR dan pemantauan invoice lapangan.',
       stack: ['JavaScript', 'SheetJS', 'Google Apps Script LockService', 'Regex', 'Flask', 'GitHub Pages'],
       links: [
         { label: 'Buka Site Mapping ↗', url: 'https://drizkieh.github.io/sitemaping/' },
@@ -306,22 +307,94 @@
       note: null
     },
     'bots-hardware-3d': {
-      cat: 'Bots, Hardware Integration & WebGL',
+      cat: 'Bots, Biometric Hardware & 3D',
       year: '2026',
-      title: 'OpenWA Bot, ZKTeco Biometric Tool & Kage 3D WebGL',
-      sub: 'Eksplorasi integrasi WhatsApp automation, perangkat absensi jaringan, dan WebGL 3D',
+      title: 'OpenWA Bot, ZKTeco Biometric, Remotion 3D & Kage WebGL',
+      sub: 'Integrasi WhatsApp automation, perangkat absensi jaringan, video 3D terprogram, dan WebGL',
       problem:
-        'Kebutuhan pengiriman notifikasi rekap langsung ke WhatsApp PIC, penarikan data audit mesin absensi biometrik jaringan lokal, serta proyek kreatif interaktif 3D berbasis browser.',
+        'Kebutuhan pengiriman notifikasi rekap langsung ke WhatsApp PIC, penarikan data audit mesin absensi biometrik jaringan lokal, rendering video animasi 3D terprogram, serta proyek web interaktif 3D.',
       arch: [
         '<strong>OpenWA Bot:</strong> Integrasi <code>@open-wa/wa-automate</code> (Node.js) dengan QR session persistence dan perintah rekap/auto-dispatch pesan status PIC.',
         '<strong>ZKTeco Fingerprint CLI Tool:</strong> Skrip Python berbasis <code>pyzk</code> untuk membaca metadata perangkat, daftar user, dan menarik 23.000+ log absensi ke CSV/JSON secara read-only untuk audit.',
+        '<strong>Remotion 3D Video Pipeline:</strong> Menggunakan <strong>Remotion 4, React Three Fiber, Three.js, dan Tailwind v4</strong> untuk memproduksi video animasi 3D secara terprogram.',
         '<strong>Kage 3D Experience:</strong> Website interaktif berbasis <strong>Three.js &amp; WebGL Shaders</strong>, scroll-scene 3D, personalisasi tamu, dan sinkronisasi dua arah RSVP ke Google Sheets.'
       ],
       impact:
-        'Menunjukkan fleksibilitas teknis di luar analitik data murni — mulai dari integrasi perangkat LAN, messaging bot, hingga rendering WebGL.',
-      stack: ['Node.js (@open-wa)', 'Python (pyzk)', 'Three.js', 'WebGL Shaders', 'Google Apps Script'],
+        'Menunjukkan fleksibilitas teknis lintas domain — mulai dari integrasi perangkat LAN, messaging bot, video 3D berbasis kode, hingga rendering WebGL.',
+      stack: ['Node.js (@open-wa)', 'Python (pyzk)', 'Remotion 4 + R3F', 'Three.js WebGL', 'Google Apps Script'],
       links: [{ label: 'Buka Kage 3D Live ↗', url: 'https://devrytitin-story.github.io/wedding/' }],
       note: null
+    },
+    'central-hub': {
+      cat: 'Data Hub · FastAPI & SQLite',
+      year: '2026',
+      title: 'ISM Central Knowledge & Relational Hub',
+      sub: 'Pipeline konsolidasi Excel PO, 40.900+ BOQ, eBAST & Invoice menjadi SQLite & AI Search Index',
+      problem:
+        'Data proyek tersebar di puluhan file Excel berukuran besar (BOQ Gabungan, PO List, eBAST Out Going, No BAST) sehingga pencarian relasi antar PO, ACT ID, dan nilai invoice membutuhkan waktu lama.',
+      arch: [
+        'Skrip sinkronisasi <code>sync.py</code> &amp; <code>build_central_db.py</code> mengolah sumber Excel menjadi database relasional SQLite (<code>central_ism.db</code> &amp; <code>master_tis.db</code> dengan 40.900+ baris BOQ).',
+        'Otomatis menghasilkan 390+ catatan terstruktur ke <strong>Obsidian Markdown Vault</strong> (<code>00_PO</code>, <code>00_ACT</code>, <code>00_Invoices</code>) sekaligus <code>ai_search_index.json</code> agar AI CLI dapat melakukan pencarian instan.',
+        'Dilengkapi antarmuka web REST API berbasis <strong>FastAPI</strong> (<code>central_hub_web</code>) untuk menelusuri KPI dan relasi silang dokumen.'
+      ],
+      impact:
+        'Mengubah tumpukan spreadsheet terpisah menjadi satu knowledge graph terindeks yang bisa dicari dalam milidetik oleh tim maupun AI CLI.',
+      stack: ['Python', 'FastAPI', 'SQLite', 'Pandas', 'JSON Search Index', 'Obsidian Markdown Generator'],
+      links: [],
+      note: 'Berjalan secara lokal sebagai pusat pengetahuan operasional proyek.'
+    },
+    'material-supplier': {
+      cat: 'Operasional · Node.js & Apps Script',
+      year: '2026',
+      title: 'Request Material Approval & Dashboard Barang Masuk Supplier',
+      sub: 'Sistem pengajuan material berjenjang (VPS) & agregasi logistik barang masuk supplier',
+      problem:
+        'Pengajuan material lapangan butuh validasi 16 field dan approval dua tingkat, sementara data barang masuk supplier di spreadsheet penuh dengan sel tergabung (merged cells) yang sulit direkap.',
+      arch: [
+        '<strong>Request Material Approval:</strong> Aplikasi <strong>Node.js 22 zero-dependency + SQLite</strong> di VPS Linux dengan 16 field tervalidasi, autentikasi approver berjenjang, QR Code, notifikasi Apps Script Mailer, dan ekspor Excel.',
+        '<strong>Dashboard Barang Masuk Supplier:</strong> Web App <strong>Google Apps Script</strong> read-only yang meratakan struktur <em>merged cells</em> spreadsheet secara otomatis dan menampilkan agregasi tab bulanan maupun akumulatif.'
+      ],
+      impact:
+        'Menertibkan alur persetujuan permintaan material di VPS dan membuat laporan barang masuk supplier langsung terbaca rapi tanpa merapikan Excel manual.',
+      stack: ['Node.js 22', 'SQLite', 'QRCode', 'Google Apps Script', 'HTML/CSS/JS'],
+      links: [],
+      note: 'Digunakan untuk kontrol permintaan material dan monitoring logistik supplier.'
+    },
+    'mobile-digital-store': {
+      cat: 'Mobile Android APK & SaaS Web',
+      year: '2026',
+      title: 'OCR Notes Android APK (Flutter) & Digital Creator Store',
+      sub: 'Aplikasi Android pemindai teks AI/OCR (APK v1.2.0) & prototipe platform toko produk digital',
+      problem:
+        'Kebutuhan memindai catatan/dokumen fisik langsung dari kamera HP menjadi teks terstruktur offline, serta eksplorasi arsitektur platform toko produk digital + bio-link kreator.',
+      arch: [
+        '<strong>OCR Notes (Android APK v1.1.0 &amp; v1.2.0):</strong> Dibangun dengan <strong>Flutter &amp; Dart</strong>, menggunakan <strong>Google ML Kit Text Recognition</strong>, pra-pemrosesan gambar, pembersih teks, database lokal <strong>Hive</strong>, dan integrasi <strong>Gemini API</strong>.',
+        '<strong>Digital Store &amp; Affiliate Store (digital-store12):</strong> Prototipe platform bio-link &amp; digital storefront berbasis <strong>Next.js 16, React 19, TypeScript 5, Tailwind v4, shadcn/base-ui, dan Supabase SSR</strong> lengkap dengan PRD produk.'
+      ],
+      impact:
+        'Memperluas kapabilitas pengembangan dari web &amp; otomasi data hingga build aplikasi mobile Android (.apk) dan arsitektur SaaS modern.',
+      stack: ['Flutter', 'Dart', 'Google ML Kit OCR', 'Hive', 'Gemini API', 'Next.js 16', 'Supabase SSR'],
+      links: [],
+      note: 'Aplikasi Android sudah ter-build menjadi APK siap pasang dan Digital Store dilengkapi PRD lengkap.'
+    },
+    'dev-quant-tools': {
+      cat: 'Developer Tools, LAN & Quant',
+      year: '2026',
+      title: 'PyLauncher Web GUI, Fast File Server, Serah Terima & BTC Backtester',
+      sub: 'Kumpulan tools utilitas lokal, file transfer LAN, ledger kamera, dan riset backtesting kuantitatif',
+      problem:
+        'Menjalankan banyak skrip Python lewat terminal berulang kali menyulitkan pemantauan log, transfer file besar antar PC/HP lewat cloud sering lambat, dan strategi trading perlu diuji historis tanpa risiko modal.',
+      arch: [
+        '<strong>PyLauncher:</strong> Antarmuka web <strong>Flask + HTML/JS</strong> untuk menjalankan, menghentikan, mengedit config JSON, dan memantau live log skrip Python langsung dari browser.',
+        '<strong>Fast File Server:</strong> Server transfer file LAN/Wi-Fi pure <strong>Node.js HTTP stream</strong> dengan auto-deteksi IPv4 lokal &amp; sanitasi nama file.',
+        '<strong>Tracking Serah Terima Dokumen:</strong> SPA HTML5 + Tailwind dengan input barcode/ID dokumen dan tangkapan foto bukti lewat <strong>Web Camera API</strong>.',
+        '<strong>BTC Quantitative Backtester:</strong> Skrip Python (<code>ccxt</code>, <code>pandas</code>, <code>numpy</code>, <code>matplotlib</code>) untuk menguji strategi SMA Crossover + RSI Filter pada data OHLCV 365 hari dengan output kurva ekuitas &amp; CSV transaksi.'
+      ],
+      impact:
+        'Mempercepat workflow eksekusi skrip harian, berbagi file besar lintas perangkat kantor/rumah tanpa kuota cloud, dan validasi strategi berbasis data historis.',
+      stack: ['Python Flask', 'Node.js Stream', 'Web Camera API', 'ccxt', 'Pandas', 'Matplotlib'],
+      links: [],
+      note: 'Koleksi utilitas internal dan eksplorasi teknik di workspace lokal.'
     }
   };
 
