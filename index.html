@@ -333,7 +333,7 @@
           </div>
         </div>
 
-        <!-- 4 FLAGSHIP CASE STUDIES (2x2 Wide Editorial Grid) -->
+        <!-- 6 FLAGSHIP CASE STUDIES (2x3 Wide Editorial Grid) -->
         <div class="flagship-grid" id="flagshipGrid">
           <!-- Flagship 1: PR-PO Tracker & Auto-PR VPS -->
           <article class="flagship-item" data-category="ops" data-project="pr-tracker" tabindex="0" role="button" aria-label="Baca detail PR-PO Tracker Web dan Auto-PR VPS">
@@ -425,9 +425,58 @@
               <span class="fi-more">Buka rincian →</span>
             </div>
           </article>
+
+          <!-- Flagship 5: PharmaFlow Pharmacy ERP & Smart POS (Live + Screenshots) -->
+          <article class="flagship-item" data-category="fullstack" data-project="pharmaflow" tabindex="0" role="button" aria-label="Baca detail PharmaFlow Pharmacy ERP dan Smart POS">
+            <div class="fi-top">
+              <span class="fi-cat">LIVE DEMO · LOCAL-FIRST MULTI-TENANT ERP</span>
+              <a class="fi-live-link" href="https://drizkieh.github.io/pharmaflow/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">drizkieh.github.io/pharmaflow ↗</a>
+            </div>
+            <h3 class="fi-title">PharmaFlow — Pharmacy ERP &amp; Smart POS</h3>
+            <div class="fi-thumbs" aria-label="Pratinjau tampilan PharmaFlow">
+              <img src="assets/pharmaflow-dashboard.webp" alt="Dashboard Eksekutif 360 PharmaFlow" loading="lazy" width="1120" height="688">
+              <img src="assets/pharmaflow-pos.webp" alt="Kasir Penjualan Pasien POS PharmaFlow" loading="lazy" width="1120" height="688">
+              <img src="assets/pharmaflow-procurement.webp" alt="Manajemen Purchase Order PharmaFlow" loading="lazy" width="1120" height="688">
+            </div>
+            <p class="fi-desc">
+              Platform manajemen apotek terpadu (POS Kasir + Rantai Pasok <em>PR → PO → GR</em>) berarsitektur
+              <strong>Local-First Multi-Tenant</strong>. Memisahkan stok Gudang Utama vs Etalase POS, dilengkapi
+              <strong>Hard-Stop Expired Guard</strong>, racikan resep (tuslah/embalase), peringatan FEFO/ED, dan pelacakan hutang PBF.
+            </p>
+            <div class="fi-outcome">
+              <span>Dampak</span>
+              Menyatukan transaksi kasir cepat (Tunai/QRIS/Debit) dengan kontrol stok apotek &amp; faktur PBF dalam aplikasi statis siap pakai via akun demo.
+            </div>
+            <div class="fi-foot">
+              <span class="fi-stack">HTML5 · Tailwind · Modular JS ES6+ · Multi-Tenant LocalStorage · SheetJS</span>
+              <span class="fi-more">Lihat 3 screenshot &amp; detail →</span>
+            </div>
+          </article>
+
+          <!-- Flagship 6: ISM Central Knowledge Hub (40.900+ BOQ) -->
+          <article class="flagship-item" data-category="ops" data-project="central-hub" tabindex="0" role="button" aria-label="Baca detail ISM Central Knowledge dan Relational Hub">
+            <div class="fi-top">
+              <span class="fi-cat">DATA HUB · FASTAPI &amp; SQLITE</span>
+              <span class="fi-year">2026</span>
+            </div>
+            <h3 class="fi-title">ISM Central Knowledge &amp; Relational Hub</h3>
+            <p class="fi-desc">
+              Pipeline <code>sync.py</code> dan <code>build_central_db.py</code> yang mengonversi sumber Excel terpisah
+              (PO List, <strong>40.900+ baris BOQ</strong>, eBAST Out Going, No BAST) menjadi database SQLite relasional
+              (<code>central_ism.db</code>), REST API <strong>FastAPI</strong>, 390+ catatan Obsidian Markdown vault, dan AI Search Index JSON.
+            </p>
+            <div class="fi-outcome">
+              <span>Dampak</span>
+              Mengubah puluhan spreadsheet proyek menjadi satu knowledge graph terindeks yang dapat ditelusuri silang (PO ↔ ACT ↔ BOQ ↔ Invoice) dalam milidetik.
+            </div>
+            <div class="fi-foot">
+              <span class="fi-stack">Python · FastAPI · SQLite · Pandas · AI Search Index · Obsidian</span>
+              <span class="fi-more">Buka rincian →</span>
+            </div>
+          </article>
         </div>
 
-        <!-- COMPLETE SYSTEMS INDEX TABLE (8 Additional Verified Systems — Full Width, Scannable) -->
+        <!-- COMPLETE SYSTEMS INDEX TABLE (10 Additional Verified Systems — Full Width, Scannable) -->
         <div class="index-wrapper">
           <div class="index-header-bar">
             <span>Indeks Lengkap Sistem &amp; Utilitas Lainnya</span>
@@ -483,18 +532,7 @@
               </div>
             </div>
 
-            <!-- 9. PharmaFlow ERP & Smart POS -->
-            <div class="sys-row" data-category="fullstack" data-project="pharmaflow" tabindex="0" role="button">
-              <div class="sys-col-name">
-                <span class="sys-badge">ERP Prototype</span>
-                <strong>PharmaFlow — Pharmacy ERP &amp; Smart POS</strong>
-              </div>
-              <div class="sys-col-desc">Sistem manajemen apotek Local-First Multi-Tenant: pemisahan stok Gudang Utama vs Etalase POS, racikan resep (tuslah/embalase), peringatan FEFO/ED, dan hutang PBF.</div>
-              <div class="sys-col-tech">IndexedDB · Local-First · Tailwind · JS ES6+</div>
-              <div class="sys-col-act">Detail →</div>
-            </div>
-
-            <!-- 10. Monitoring Assignment Mitra & Telecom Auto-PPTX -->
+            <!-- 9. Monitoring Assignment Mitra & Telecom Auto-PPTX -->
             <div class="sys-row" data-category="ops" data-project="assignment-telecom" tabindex="0" role="button">
               <div class="sys-col-name">
                 <span class="sys-badge">Internal · VPS</span>
@@ -529,17 +567,6 @@
               <div class="sys-col-act">
                 <a class="row-ext" href="https://devrytitin-story.github.io/wedding/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">3D ↗</a>
               </div>
-            </div>
-
-            <!-- 13. ISM Central Knowledge Hub (40.900+ BOQ) -->
-            <div class="sys-row" data-category="ops" data-project="central-hub" tabindex="0" role="button">
-              <div class="sys-col-name">
-                <span class="sys-badge">Data Hub</span>
-                <strong>ISM Central Knowledge &amp; Relational Hub</strong>
-              </div>
-              <div class="sys-col-desc">Pipeline <code>sync.py</code> yang mengonversi Excel PO, 40.900+ BOQ, eBAST &amp; Invoice menjadi database SQLite relasional, Web Hub FastAPI, Obsidian Markdown vault, dan AI Search Index.</div>
-              <div class="sys-col-tech">FastAPI · SQLite · JSON Index · Obsidian</div>
-              <div class="sys-col-act">Detail →</div>
             </div>
 
             <!-- 14. Request Material & Dashboard Barang Masuk -->

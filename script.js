@@ -251,21 +251,37 @@
       note: null
     },
     'pharmaflow': {
-      cat: 'ERP & Smart POS Prototype',
+      cat: 'Live Demo · Pharmacy ERP & Smart POS',
       year: '2026',
       title: 'PharmaFlow — Pharmacy ERP & Smart POS',
-      sub: 'Platform sistem informasi manajemen apotek dan rantai pasok berarsitektur Local-First',
+      sub: 'Platform sistem informasi manajemen apotek dan rantai pasok berarsitektur Local-First Multi-Tenant',
       problem:
         'Apotek membutuhkan kasir cepat yang tetap berjalan meski koneksi internet tidak stabil, sekaligus kendali ketat pemisahan stok gudang, obat kedaluwarsa, dan hutang distributor (PBF).',
       arch: [
-        'Dirancang dengan arsitektur <strong>Local-First Multi-Tenant</strong> berbasis <strong>IndexedDB &amp; LocalStorage</strong>.',
-        'Memisahkan stok <strong>Gudang Utama vs Etalase POS</strong>, mendukung transaksi OTC dan racikan resep dokter (kalkulasi tuslah &amp; embalase), alur pengadaan <em>PR → PO → GR</em> dengan gatekeeper APJ, peringatan FEFO/ED, dan pelacakan Accounts Payable PBF.'
+        'Dirancang dengan arsitektur <strong>Local-First Multi-Tenant</strong> (<code>tenant_demo_</code> &amp; multi-client) berbasis <strong>Modular JS ES6+ &amp; LocalStorage</strong> sehingga bisa langsung dicoba via browser tanpa backend.',
+        'Memisahkan stok <strong>Gudang Utama vs Etalase POS</strong> dengan modul transfer stok antar depo.',
+        'Mendukung kasir penjualan bebas (OTC) dan resep racikan dokter (tuslah &amp; embalase), metode bayar Tunai/QRIS/Debit, serta proteksi <strong>Hard-Stop Expired Guard</strong>.',
+        'Alur pengadaan lengkap <em>PR → PO → Goods Receiving (GR)</em> dengan persetujuan APJ, peringatan FEFO/ED &lt; 30 hari, ekspor SheetJS, dan pelacakan faktur hutang PBF.'
       ],
       impact:
-        'Menjadi cetak biru ERP ritel farmasi lengkap mulai dari arsitektur sistem, logika bisnis, hingga dokumen proposal dan kalkulasi ROI.',
-      stack: ['Local-First Architecture', 'IndexedDB', 'Modular JS ES6+', 'Tailwind CSS', 'Mermaid Visualizer'],
-      links: [],
-      note: 'Prototipe produk ERP & POS lengkap dengan dokumentasi arsitektur dan user guide.'
+        'Menyatukan kasir penjualan cepat dengan kendali stok &amp; pengadaan apotek dalam satu dashboard 360° yang dapat langsung dicoba melalui akun demo di GitHub Pages.',
+      stack: ['HTML5', 'Tailwind CSS', 'Modular JS ES6+', 'Multi-Tenant LocalStorage', 'SheetJS', 'GitHub Pages'],
+      screenshots: [
+        {
+          src: 'assets/pharmaflow-dashboard.webp',
+          caption: 'Dashboard Eksekutif 360° — Penjualan Kasir, Aset Inventori Multi-Depo, PR/PO Aktif & Peringatan FEFO/ED'
+        },
+        {
+          src: 'assets/pharmaflow-pos.webp',
+          caption: 'Kasir Penjualan Pasien (POS) — Mode OTC & Resep Racikan dengan Hard-Stop Expired Guard'
+        },
+        {
+          src: 'assets/pharmaflow-procurement.webp',
+          caption: 'Manajemen Pengadaan (Purchase Orders) — Filter Supplier PBF, Status & Ekspor Data'
+        }
+      ],
+      links: [{ label: 'Buka Demo Live (Akun Demo) ↗', url: 'https://drizkieh.github.io/pharmaflow/' }],
+      note: 'Pilih tenant "Apotek Utama (Demo)" lalu pilih salah satu akun demo (mis. Apt. Budi Santoso atau Siti Kasir) untuk langsung mencoba seluruh fitur.'
     },
     'assignment-telecom': {
       cat: 'Operasional · Data & Auto-Reporting',
@@ -417,6 +433,27 @@
 
     const archHtml = item.arch.map(a => `<li>${a}</li>`).join('');
     const stackHtml = item.stack.map(s => `<span>${s}</span>`).join('');
+    const shots = Array.isArray(item.screenshots) ? item.screenshots : [];
+    const galleryHtml = shots.length
+      ? `
+      <div class="dr-block">
+        <div class="dr-k">Galeri Tampilan Aplikasi (${shots.length} Layar)</div>
+        <div class="dr-gallery">
+          <div class="dr-gallery-stage">
+            <img id="drStageImg" src="${shots[0].src}" alt="${shots[0].caption}">
+            <div class="dr-gallery-cap" id="drStageCap">${shots[0].caption}</div>
+          </div>
+          <div class="dr-gallery-strip">
+            ${shots
+              .map(
+                (sh, idx) =>
+                  `<button type="button" class="dr-thumb-btn${idx === 0 ? ' is-active' : ''}" data-shot-idx="${idx}" aria-label="Lihat gambar ${idx + 1}: ${sh.caption}"><img src="${sh.src}" alt="${sh.caption}"></button>`
+              )
+              .join('')}
+          </div>
+        </div>
+      </div>`
+      : '';
     const noteHtml = item.note ? `<div class="dr-note">${item.note}</div>` : '';
     const linksHtml = item.links.length
       ? `<div class="dr-cta-bar">${item.links
@@ -427,6 +464,8 @@
     drawerBody.innerHTML = `
       <h2 class="dr-title" id="drawerTitle">${item.title}</h2>
       <p class="dr-sub">${item.sub}</p>
+
+      ${galleryHtml}
 
       <div class="dr-block">
         <div class="dr-k">Latar Belakang Masalah</div>
@@ -454,6 +493,22 @@
 
     drawer.hidden = false;
     backdrop.hidden = false;
+    if (shots.length) {
+      const stageImg = document.getElementById('drStageImg');
+      const stageCap = document.getElementById('drStageCap');
+      const thumbBtns = Array.from(drawerBody.querySelectorAll('.dr-thumb-btn'));
+      thumbBtns.forEach(tb => {
+        tb.addEventListener('click', () => {
+          const i = Number(tb.dataset.shotIdx);
+          const s = shots[i];
+          if (!s || !stageImg || !stageCap) return;
+          stageImg.src = s.src;
+          stageImg.alt = s.caption;
+          stageCap.textContent = s.caption;
+          thumbBtns.forEach(b => b.classList.toggle('is-active', b === tb));
+        });
+      });
+    }
     requestAnimationFrame(() => {
       drawer.classList.add('is-open');
       backdrop.classList.add('is-open');
